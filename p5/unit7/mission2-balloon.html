@@ -1474,24 +1474,88 @@ function createBalloons(){
 /* =========================
    COMPLETE
 ========================= */
+/* =========================
+   COMPLETE + RETURN TO UNIT 7
+========================= */
 
 complete.addEventListener(
   "click",
   () => {
 
+    /* Save Mission 2 completion into the main Unit 7 progress */
+    const UNIT7_KEY = "p5-unit7-game-progress-v2";
+
+    let unitState = {
+      done: [],
+      points: 0,
+      gems: 0
+    };
+
+    try {
+
+      const saved =
+        JSON.parse(
+          localStorage.getItem(
+            UNIT7_KEY
+          )
+        );
+
+      if(saved){
+        unitState = saved;
+      }
+
+    }catch(e){}
+
+
+    /* Only award Mission 2 once */
+    if(
+      !unitState.done.includes(2)
+    ){
+
+      unitState.done.push(2);
+
+      unitState.points =
+        (Number(unitState.points) || 0)
+        + 100;
+
+      unitState.gems =
+        Math.min(
+          6,
+          (Number(unitState.gems) || 0)
+          + 1
+        );
+
+      localStorage.setItem(
+        UNIT7_KEY,
+        JSON.stringify(unitState)
+      );
+
+    }
+
+
     showFeedback(
 
       "good",
 
-      "✨ Mission 2 完成！你获得了「理解宝石」💎。记住：每个人可能有不同的感受、习惯和需要。"
+      "✨ Mission 2 完成！你获得了「理解宝石」💎。现在回到 Unit 7，继续 Mission 3！"
 
     );
 
-    complete.textContent =
-      "✅ 已完成 Mission 2";
 
-    complete.disabled =
-      true;
+    complete.textContent =
+      "✅ 返回 Unit 7 · Mission 3";
+
+
+    /* Return to main Unit 7 page */
+    setTimeout(
+      () => {
+
+        window.location.href =
+          "./index.html#m3";
+
+      },
+      800
+    );
 
   }
 );
