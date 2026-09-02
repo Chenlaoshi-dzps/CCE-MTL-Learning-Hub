@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mission 2 · 不同经历魔法镜</title>
+
+<style>
+:root{
+  --bg:#0d0718;
+  --bg2:#1b0b2e;
+  --panel:#211033;
+  --panel2:#2d1744;
+
+  --gold:#f3d98d;
+  --gold2:#e0bb62;
+
+  --cream:#fff6df;
+  --soft:#d9c9e7;
+
+  --purple:#8b55c7;
+  --green:#73b98e;
+  --red:#d46c7e;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+
+  font-family:
+    "Noto Sans SC",
+    "PingFang SC",
+    "Microsoft YaHei",
+    Arial,
+    sans-serif;
+
+  color:var(--cream);
+
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(130,60,180,.35),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(85,40,130,.32),
+      transparent 42%
+    ),
+    linear-gradient(
+      160deg,
+      var(--bg),
+      var(--bg2)
+    );
+
+  padding:24px 14px 70px;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+  width:min(100%,1000px);
+  margin:auto;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+
+  margin-bottom:20px;
+}
+
+.back{
+  border:1px solid rgba(243,217,141,.28);
+  border-radius:999px;
+
+  padding:10px 15px;
+
+  color:var(--gold);
+  background:rgba(20,10,35,.75);
+
+  font-weight:800;
+}
+
+.voice-toggle{
+  border:1px solid rgba(243,217,141,.28);
+  border-radius:999px;
+
+  padding:10px 15px;
+
+  color:var(--gold);
+  background:rgba(20,10,35,.75);
+
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.mission-card{
+  border:
+    1px solid rgba(243,217,141,.25);
+
+  border-radius:28px;
+
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(70,30,105,.35),
+      rgba(20,9,32,.94)
+    );
+
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+}
+
+.mission-head{
+  display:flex;
+  gap:15px;
+  align-items:center;
+
+  padding:22px;
+
+  border-bottom:
+    1px solid rgba(243,217,141,.14);
+}
+
+.icon{
+  width:62px;
+  height:62px;
+  min-width:62px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:18px;
+
+  font-size:34px;
+
+  border:
+    1px solid rgba(243,217,141,.25);
+
+  background:
+    rgba(139,85,199,.12);
+}
+
+.mission-head h1{
+  margin:0 0 5px;
+
+  font-size:
+    clamp(24px,5vw,34px);
+
+  color:var(--gold);
+}
+
+.mission-head p{
+  margin:0;
+
+  color:var(--soft);
+
+  line-height:1.6;
+}
+
+/* =========================
+   BODY
+========================= */
+
+.mission-body{
+  padding:22px;
+}
+
+.game-banner{
+  display:flex;
+  gap:13px;
+  align-items:center;
+
+  padding:15px;
+
+  margin-bottom:18px;
+
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(139,85,199,.13),
+      rgba(243,217,141,.07)
+    );
+
+  border:
+    1px solid rgba(243,217,141,.20);
+}
+
+.game-banner-icon{
+  font-size:38px;
+}
+
+.game-banner strong{
+  display:block;
+
+  color:var(--gold);
+
+  font-size:18px;
+
+  margin-bottom:4px;
+}
+
+.game-banner span{
+  color:var(--soft);
+
+  font-size:14px;
+
+  line-height:1.5;
+}
+
+/* =========================
+   SCORE BAR
+========================= */
+
+.scorebar{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:10px;
+
+  margin-bottom:18px;
+}
+
+.scorebox{
+  padding:11px 8px;
+
+  text-align:center;
+
+  border-radius:15px;
+
+  background:
+    rgba(0,0,0,.22);
+
+  border:
+    1px solid rgba(243,217,141,.18);
+
+  color:var(--soft);
+
+  font-size:13px;
+}
+
+.scorebox b{
+  display:block;
+
+  margin-top:4px;
+
+  font-size:21px;
+
+  color:var(--gold);
+}
+
+/* =========================
+   BALLOON FIELD
+========================= */
+
+.balloon-field{
+  width:100%;
+
+  padding:24px;
+
+  border-radius:24px;
+
+  border:
+    1px solid rgba(139,85,199,.28);
+
+  background:
+    linear-gradient(
+      180deg,
+      #1c1030,
+      #29153e 58%,
+      #142035
+    );
+
+  /*
+    IMPORTANT:
+    NO ABSOLUTE BALLOON POSITIONING.
+  */
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,minmax(0,1fr));
+
+  gap:
+    28px 18px;
+
+  align-items:start;
+
+  overflow:visible;
+}
+
+/* =========================
+   BALLOON
+========================= */
+
+.balloon{
+  position:relative;
+
+  width:100%;
+
+  min-width:0;
+
+  border:0;
+
+  background:transparent;
+
+  color:#25132d;
+
+  cursor:crosshair;
+
+  touch-action:manipulation;
+
+  -webkit-tap-highlight-color:
+    transparent;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:flex-start;
+
+  animation:
+    floatBalloon
+    3.4s
+    ease-in-out
+    infinite;
+}
+
+.balloon:nth-child(2n){
+  animation-delay:-.8s;
+}
+
+.balloon:nth-child(3n){
+  animation-delay:-1.5s;
+}
+
+.balloon:nth-child(4n){
+  animation-delay:-2.1s;
+}
+
+@keyframes floatBalloon{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-9px);
+  }
+}
+
+.bubble{
+  position:relative;
+
+  width:100%;
+
+  max-width:175px;
+
+  min-height:145px;
+
+  padding:
+    24px
+    14px
+    18px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border-radius:
+    52% 48%
+    49% 51%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f9e6a9,
+      #ddaee9
+    );
+
+  box-shadow:
+    inset
+    8px
+    8px
+    18px
+    rgba(255,255,255,.28),
+
+    0
+    12px
+    28px
+    rgba(0,0,0,.28);
+
+  font-size:
+    clamp(14px,1.8vw,18px);
+
+  line-height:1.45;
+
+  font-weight:900;
+
+  text-align:center;
+
+  overflow-wrap:anywhere;
+}
+
+.balloon:nth-child(2n) .bubble{
+  background:
+    linear-gradient(
+      145deg,
+      #c5e2f8,
+      #d3abe9
+    );
+}
+
+.balloon:nth-child(3n) .bubble{
+  background:
+    linear-gradient(
+      145deg,
+      #f7bac8,
+      #efd893
+    );
+}
+
+.balloon:nth-child(4n) .bubble{
+  background:
+    linear-gradient(
+      145deg,
+      #c8efdd,
+      #edd5a0
+    );
+}
+
+/* balloon knot */
+
+.bubble::after{
+  content:"";
+
+  position:absolute;
+
+  bottom:-11px;
+
+  left:50%;
+
+  transform:
+    translateX(-50%);
+
+  width:0;
+  height:0;
+
+  border-left:
+    8px solid transparent;
+
+  border-right:
+    8px solid transparent;
+
+  border-top:
+    14px solid
+    rgba(230,180,210,.95);
+}
+
+/* string */
+
+.string{
+  width:1px;
+
+  height:42px;
+
+  margin-top:10px;
+
+  background:
+    rgba(255,255,255,.55);
+}
+
+/* =========================
+   SPEAKER
+========================= */
+
+.speaker{
+  position:absolute;
+
+  right:5px;
+  top:5px;
+
+  z-index:5;
+
+  width:34px;
+  height:34px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(255,255,255,.25);
+
+  background:
+    rgba(30,15,45,.78);
+
+  color:white;
+
+  font-size:16px;
+
+  cursor:pointer;
+}
+
+/* =========================
+   RIGHT / WRONG EFFECTS
+========================= */
+
+.balloon.popped{
+  animation:
+    popBalloon
+    .45s
+    ease-out
+    forwards;
+
+  pointer-events:none;
+}
+
+@keyframes popBalloon{
+
+  40%{
+    transform:
+      scale(1.15);
+  }
+
+  100%{
+    transform:
+      scale(.05);
+
+    opacity:0;
+  }
+
+}
+
+.balloon.wrong{
+  animation:
+    wrongShake
+    .45s
+    ease;
+}
+
+@keyframes wrongShake{
+
+  25%{
+    transform:
+      translateX(-8px);
+  }
+
+  50%{
+    transform:
+      translateX(8px);
+  }
+
+  75%{
+    transform:
+      translateX(-5px);
+  }
+
+}
+
+/* =========================
+   CROSSHAIR
+========================= */
+
+.crosshair{
+  position:fixed;
+
+  z-index:9999;
+
+  width:58px;
+  height:58px;
+
+  border:
+    3px solid
+    rgba(243,217,141,.95);
+
+  border-radius:50%;
+
+  pointer-events:none;
+
+  transform:
+    translate(-50%,-50%);
+
+  opacity:0;
+}
+
+.crosshair::before,
+.crosshair::after{
+
+  content:"";
+
+  position:absolute;
+
+  background:
+    rgba(243,217,141,.95);
+
+}
+
+.crosshair::before{
+
+  width:76px;
+  height:2px;
+
+  left:-12px;
+  top:26px;
+
+}
+
+.crosshair::after{
+
+  width:2px;
+  height:76px;
+
+  left:26px;
+  top:-12px;
+
+}
+
+.crosshair.fire{
+
+  animation:
+    shoot
+    .45s
+    ease-out;
+
+}
+
+@keyframes shoot{
+
+  0%{
+
+    opacity:1;
+
+    transform:
+      translate(-50%,-50%)
+      scale(.45);
+
+  }
+
+  100%{
+
+    opacity:0;
+
+    transform:
+      translate(-50%,-50%)
+      scale(1.5);
+
+  }
+
+}
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback{
+
+  display:none;
+
+  margin-top:18px;
+
+  padding:14px 16px;
+
+  border-radius:16px;
+
+  font-weight:800;
+
+  line-height:1.55;
+
+}
+
+.feedback.show{
+  display:block;
+}
+
+.feedback.good{
+
+  color:#d8f1df;
+
+  background:
+    rgba(115,185,142,.12);
+
+  border:
+    1px solid
+    rgba(115,185,142,.35);
+
+}
+
+.feedback.bad{
+
+  color:#ffd0d8;
+
+  background:
+    rgba(212,108,126,.11);
+
+  border:
+    1px solid
+    rgba(212,108,126,.33);
+
+}
+
+/* =========================
+   COMPLETE
+========================= */
+
+.complete{
+
+  display:none;
+
+  margin:
+    18px auto
+    0;
+
+  border:0;
+
+  border-radius:999px;
+
+  padding:
+    14px
+    24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e5bf59,
+      #f5dd96
+    );
+
+  color:#24132c;
+
+  font-weight:950;
+
+  font-size:17px;
+
+}
+
+.complete.show{
+  display:block;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:850px){
+
+  .balloon-field{
+
+    grid-template-columns:
+      repeat(3,minmax(0,1fr));
+
+  }
+
+}
+
+/* =========================
+   PHONE
+========================= */
+
+@media(max-width:600px){
+
+  body{
+    padding:
+      12px
+      8px
+      50px;
+  }
+
+  .mission-body{
+    padding:14px;
+  }
+
+  .mission-head{
+    padding:15px;
+  }
+
+  .mission-head h1{
+    font-size:23px;
+  }
+
+  .mission-head p{
+    font-size:13px;
+  }
+
+  .scorebar{
+
+    grid-template-columns:
+      repeat(3,1fr);
+
+    gap:5px;
+
+  }
+
+  .scorebox{
+
+    padding:
+      9px
+      3px;
+
+    font-size:11px;
+
+  }
+
+  .scorebox b{
+
+    font-size:18px;
+
+  }
+
+  .balloon-field{
+
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+
+    gap:
+      22px
+      10px;
+
+    padding:
+      20px
+      10px;
+
+  }
+
+  .bubble{
+
+    max-width:145px;
+
+    min-height:125px;
+
+    padding:
+      22px
+      9px
+      15px;
+
+    font-size:
+      clamp(12px,4vw,15px);
+
+  }
+
+}
+
+/* =========================
+   VERY SMALL PHONE
+========================= */
+
+@media(max-width:360px){
+
+  .balloon-field{
+
+    gap:
+      18px
+      6px;
+
+    padding:
+      16px
+      6px;
+
+  }
+
+  .bubble{
+
+    min-height:118px;
+
+    font-size:12px;
+
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="topbar">
+
+    <div class="back">
+      ← Unit 7
+    </div>
+
+    <button
+      class="voice-toggle"
+      id="voiceToggle"
+      type="button"
+    >
+      🔊 语音辅助：开
+    </button>
+
+  </div>
+
+
+  <section class="mission-card">
+
+    <div class="mission-head">
+
+      <div class="icon">
+        🪞
+      </div>
+
+      <div>
+
+        <h1>
+          Mission 2 · 不同经历魔法镜
+        </h1>
+
+        <p>
+          同一个班级，也可能有不同习惯、性格和生活经历。
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="mission-body">
+
+      <div class="game-banner">
+
+        <div class="game-banner-icon">
+          🎈
+        </div>
+
+        <div>
+
+          <strong>
+            射气球游戏：找出“理解别人”的价值气球
+          </strong>
+
+          <span>
+            射下正确的气球。射错会扣 10 魔法分，但可以继续挑战。
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="scorebar">
+
+        <div class="scorebox">
+          🎯 已射中
+          <b>
+            <span id="hit">
+              0
+            </span>/5
+          </b>
+        </div>
+
+        <div class="scorebox">
+          ❌ 误射
+          <b id="miss">
+            0
+          </b>
+        </div>
+
+        <div class="scorebox">
+          ✨ 魔法分
+          <b id="score">
+            50
+          </b>
+        </div>
+
+      </div>
+
+
+      <div
+        class="balloon-field"
+        id="balloonField"
+      >
+      </div>
+
+
+      <div
+        class="feedback"
+        id="feedback"
+      >
+      </div>
+
+
+      <button
+        class="complete"
+        id="complete"
+        type="button"
+      >
+        🏆 Mission 2 完成
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<div
+  class="crosshair"
+  id="crosshair"
+>
+</div>
+
+
+<script>
+
+/* =========================
+   BALLOON DATA
+========================= */
+
+const balloons = [
+
+  {
+    text:
+      "不同习惯会带来不同经历",
+    good:true
+  },
+
+  {
+    text:
+      "文静的同学可能需要更多时间",
+    good:true
+  },
+
+  {
+    text:
+      "所有同学的感受都一样",
+    good:false
+  },
+
+  {
+    text:
+      "要努力了解别人",
+    good:true
+  },
+
+  {
+    text:
+      "和我不同就是不对",
+    good:false
+  },
+
+  {
+    text:
+      "尊重不同想法",
+    good:true
+  },
+
+  {
+    text:
+      "可以强迫别人和自己一样",
+    good:false
+  },
+
+  {
+    text:
+      "关注同学的感受",
+    good:true
+  }
+
+];
+
+
+/* =========================
+   GAME STATE
+========================= */
+
+let hit = 0;
+
+let miss = 0;
+
+let score = 50;
+
+let voiceOn = true;
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const field =
+  document.getElementById(
+    "balloonField"
+  );
+
+const hitEl =
+  document.getElementById(
+    "hit"
+  );
+
+const missEl =
+  document.getElementById(
+    "miss"
+  );
+
+const scoreEl =
+  document.getElementById(
+    "score"
+  );
+
+const feedback =
+  document.getElementById(
+    "feedback"
+  );
+
+const complete =
+  document.getElementById(
+    "complete"
+  );
+
+const crosshair =
+  document.getElementById(
+    "crosshair"
+  );
+
+const voiceToggle =
+  document.getElementById(
+    "voiceToggle"
+  );
+
+
+/* =========================
+   VOICE
+========================= */
+
+function speakChinese(text){
+
+  if(
+    !voiceOn ||
+    !("speechSynthesis" in window)
+  ){
+    return;
+  }
+
+  window
+    .speechSynthesis
+    .cancel();
+
+  const utter =
+    new SpeechSynthesisUtterance(
+      text
+    );
+
+  utter.lang = "zh-CN";
+
+  utter.rate = 0.72;
+
+  utter.pitch = 1;
+
+  utter.volume = 1;
+
+  window
+    .speechSynthesis
+    .speak(
+      utter
+    );
+
+}
+
+
+voiceToggle.addEventListener(
+  "click",
+  () => {
+
+    voiceOn =
+      !voiceOn;
+
+    if(!voiceOn){
+
+      if(
+        "speechSynthesis"
+        in window
+      ){
+
+        window
+          .speechSynthesis
+          .cancel();
+
+      }
+
+    }
+
+    voiceToggle.textContent =
+      voiceOn
+      ? "🔊 语音辅助：开"
+      : "🔇 语音辅助：关";
+
+  }
+);
+
+
+/* =========================
+   CROSSHAIR
+========================= */
+
+function showCrosshair(
+  clientX,
+  clientY
+){
+
+  crosshair.style.left =
+    clientX + "px";
+
+  crosshair.style.top =
+    clientY + "px";
+
+  crosshair
+    .classList
+    .remove(
+      "fire"
+    );
+
+  void crosshair.offsetWidth;
+
+  crosshair
+    .classList
+    .add(
+      "fire"
+    );
+
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+function showFeedback(
+  type,
+  text
+){
+
+  feedback.className =
+    "feedback show "
+    + type;
+
+  feedback.textContent =
+    text;
+
+}
+
+
+/* =========================
+   CREATE BALLOONS
+========================= */
+
+function createBalloons(){
+
+  field.innerHTML = "";
+
+  balloons.forEach(
+    (item,index) => {
+
+      const balloon =
+        document.createElement(
+          "button"
+        );
+
+      balloon.type =
+        "button";
+
+      balloon.className =
+        "balloon";
+
+      balloon.dataset.good =
+        item.good;
+
+      balloon.innerHTML = `
+
+        <div class="bubble">
+
+          <button
+            class="speaker"
+            type="button"
+            aria-label="听一听"
+          >
+            🔊
+          </button>
+
+          <span>
+            ${item.text}
+          </span>
+
+        </div>
+
+        <div class="string">
+        </div>
+
+      `;
+
+
+      /*
+        SPEAKER
+      */
+
+      const speaker =
+        balloon.querySelector(
+          ".speaker"
+        );
+
+      speaker.addEventListener(
+        "click",
+        event => {
+
+          event.stopPropagation();
+
+          speakChinese(
+            item.text
+          );
+
+        }
+      );
+
+
+      /*
+        SHOOT
+      */
+
+      balloon.addEventListener(
+        "click",
+        event => {
+
+          if(
+            balloon
+              .classList
+              .contains(
+                "popped"
+              )
+          ){
+            return;
+          }
+
+
+          showCrosshair(
+            event.clientX,
+            event.clientY
+          );
+
+
+          if(item.good){
+
+            balloon
+              .classList
+              .add(
+                "popped"
+              );
+
+            hit++;
+
+            hitEl.textContent =
+              hit;
+
+            score += 10;
+
+            scoreEl.textContent =
+              score;
+
+
+            showFeedback(
+
+              "good",
+
+              "🎯 射中了价值气球！这个想法可以帮助我们理解和尊重别人。"
+
+            );
+
+
+            if(hit === 5){
+
+              showFeedback(
+
+                "good",
+
+                "🏆 太棒了！你已经找出全部 5 个“理解别人”的价值气球！"
+
+              );
+
+              complete
+                .classList
+                .add(
+                  "show"
+                );
+
+            }
+
+          }
+
+          else{
+
+            miss++;
+
+            missEl.textContent =
+              miss;
+
+            score =
+              Math.max(
+                0,
+                score - 10
+              );
+
+            scoreEl.textContent =
+              score;
+
+
+            balloon
+              .classList
+              .remove(
+                "wrong"
+              );
+
+            void balloon.offsetWidth;
+
+            balloon
+              .classList
+              .add(
+                "wrong"
+              );
+
+
+            showFeedback(
+
+              "bad",
+
+              "💨 这是“错误想法气球”。想一想：这个做法有没有理解和尊重别人？"
+
+            );
+
+          }
+
+        }
+
+      );
+
+
+      field.appendChild(
+        balloon
+      );
+
+    }
+
+  );
+
+}
+
+
+/* =========================
+   COMPLETE
+========================= */
+
+complete.addEventListener(
+  "click",
+  () => {
+
+    showFeedback(
+
+      "good",
+
+      "✨ Mission 2 完成！你获得了「理解宝石」💎。记住：每个人可能有不同的感受、习惯和需要。"
+
+    );
+
+    complete.textContent =
+      "✅ 已完成 Mission 2";
+
+    complete.disabled =
+      true;
+
+  }
+);
+
+
+/* =========================
+   START
+========================= */
+
+createBalloons();
+
+</script>
+
+</body>
+</html>
