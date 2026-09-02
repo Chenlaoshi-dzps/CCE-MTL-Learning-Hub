@@ -5,17 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#180a2a">
 <title>Unit 7 · 我们的生活经历 · CL × CCE × Oral</title>
+
 <style>
 :root{
-  --bg:#0b0611;--bg2:#180a2a;--panel:rgba(43,20,70,.78);--panel2:rgba(25,11,43,.92);
-  --purple:#7f4bc0;--purple2:#b07ae5;--lav:#e5d3f6;--gold:#e0bb62;--gold2:#f5d98d;
-  --cream:#fff5df;--soft:#d9c9e7;--green:#73b98e;--red:#d46c7e;--blue:#6fa8d6;
+  --bg:#0b0611;
+  --bg2:#180a2a;
+  --panel:rgba(43,20,70,.78);
+  --panel2:rgba(25,11,43,.92);
+  --purple:#7f4bc0;
+  --purple2:#b07ae5;
+  --lav:#e5d3f6;
+  --gold:#e0bb62;
+  --gold2:#f5d98d;
+  --cream:#fff5df;
+  --soft:#d9c9e7;
+  --green:#73b98e;
+  --red:#d46c7e;
+  --blue:#6fa8d6;
   --line:rgba(224,187,98,.28);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;min-height:100vh;color:var(--cream);
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   background:
     radial-gradient(900px 620px at 5% -5%,rgba(123,57,176,.42),transparent 62%),
@@ -25,7 +39,12 @@ body{
   overflow-x:hidden;
 }
 body:before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.42;
   background-image:
     radial-gradient(circle at 12% 18%,#f5d98d 0 1px,transparent 1.4px),
     radial-gradient(circle at 38% 8%,#dfc8f5 0 1px,transparent 1.4px),
@@ -36,22 +55,48 @@ body:before{
   animation:starDrift 22s linear infinite;
 }
 @keyframes starDrift{50%{transform:translateY(-12px)}}
+
 button,a{font:inherit}
 button{touch-action:manipulation}
 .wrap{position:relative;z-index:2;max-width:980px;margin:auto;padding:16px 16px 85px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:8px 0;background:linear-gradient(var(--bg2),transparent)}
-.back,.music{
-  border:1px solid var(--line);background:rgba(18,8,31,.82);color:var(--gold2);
-  text-decoration:none;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer;
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:8px 0;
+  background:linear-gradient(var(--bg2),transparent);
 }
+.back,.music,.voice-toggle{
+  border:1px solid var(--line);
+  background:rgba(18,8,31,.82);
+  color:var(--gold2);
+  text-decoration:none;
+  border-radius:999px;
+  padding:9px 13px;
+  font-weight:900;
+  cursor:pointer;
+}
+.voice-toggle.off{opacity:.58;color:var(--soft)}
 .scoreboard{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 .score{
-  border:1px solid rgba(176,122,229,.26);background:rgba(127,75,192,.12);
-  border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;color:#ead7fa;
+  border:1px solid rgba(176,122,229,.26);
+  background:rgba(127,75,192,.12);
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:900;
+  color:#ead7fa;
 }
+
 .hero{text-align:center;padding:34px 8px 18px}
 .hero-seal{
-  width:78px;height:78px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:42px;
+  width:78px;height:78px;margin:auto;border-radius:50%;
+  display:grid;place-items:center;font-size:42px;
   border:1px solid rgba(245,217,141,.42);
   background:radial-gradient(circle,rgba(176,122,229,.35),rgba(85,37,135,.10));
   box-shadow:0 0 38px rgba(176,122,229,.28);
@@ -60,17 +105,36 @@ button{touch-action:manipulation}
 @keyframes sealFloat{50%{transform:translateY(-7px) rotate(5deg);box-shadow:0 0 50px rgba(176,122,229,.38)}}
 .kicker{display:inline-block;color:var(--gold2);font-size:12px;font-weight:950;letter-spacing:.13em;margin-top:13px}
 h1{
-  margin:7px 0 5px;font-size:clamp(38px,7vw,62px);line-height:1.05;
+  margin:7px 0 5px;
+  font-size:clamp(38px,7vw,62px);
+  line-height:1.05;
   background:linear-gradient(90deg,var(--gold2),#fff2d7 34%,var(--purple2) 70%,var(--gold));
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
   animation:titleShine 7s linear infinite;
 }
 @keyframes titleShine{50%{background-position:100% 50%}}
 .hero h2{margin:5px 0 13px;font-size:clamp(22px,4vw,33px)}
 .hero p{max-width:790px;margin:auto;color:var(--soft);line-height:1.7}
 .bridge{
-  margin:22px auto 0;padding:14px 15px;border-radius:18px;max-width:820px;
-  border:1px solid rgba(224,187,98,.32);background:rgba(127,75,192,.11);font-weight:900;color:#f0dba7;
+  margin:22px auto 0;
+  padding:14px 15px;
+  border-radius:18px;
+  max-width:820px;
+  border:1px solid rgba(224,187,98,.32);
+  background:rgba(127,75,192,.11);
+  font-weight:900;
+  color:#f0dba7;
+}
+.voice-hint{
+  margin:10px auto 0;
+  max-width:760px;
+  text-align:center;
+  color:#ead7fa;
+  font-size:12.5px;
+  line-height:1.55;
 }
 .progress-shell{margin:24px auto 8px;max-width:820px}
 .progress-top{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-bottom:7px}
@@ -78,208 +142,119 @@ h1{
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--gold));transition:width .5s}
 
 .intro-card{
-  margin:25px 0;padding:20px;border:1px solid var(--line);border-radius:22px;
+  margin:25px 0;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:22px;
   background:linear-gradient(145deg,rgba(76,32,119,.22),rgba(19,8,32,.80));
 }
 .intro-card h3{margin:0 0 10px;color:var(--gold2)}
 .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.intro-pill{padding:12px;border-radius:15px;background:rgba(176,122,229,.07);border:1px solid rgba(176,122,229,.16);font-size:13px;line-height:1.5}
+.intro-pill{
+  padding:12px;
+  border-radius:15px;
+  background:rgba(176,122,229,.07);
+  border:1px solid rgba(176,122,229,.16);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.learning-map{margin:18px 0 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.learning-map div{
+  padding:10px;
+  border-radius:14px;
+  border:1px solid rgba(176,122,229,.18);
+  background:rgba(176,122,229,.045);
+  text-align:center;
+  font-size:12px;
+  color:var(--soft);
+}
+.learning-map b{display:block;color:var(--gold2);font-size:12px;margin-bottom:3px}
 
 .mission{
-  position:relative;margin:26px 0;border:1px solid rgba(224,187,98,.29);border-radius:25px;
-  background:linear-gradient(160deg,rgba(64,28,102,.25),rgba(19,8,32,.90));overflow:hidden;
+  position:relative;
+  margin:26px 0;
+  border:1px solid rgba(224,187,98,.29);
+  border-radius:25px;
+  background:linear-gradient(160deg,rgba(64,28,102,.25),rgba(19,8,32,.90));
+  overflow:hidden;
   box-shadow:0 18px 42px rgba(0,0,0,.30);
 }
 .mission.locked{filter:saturate(.45);opacity:.58}
 .mission.locked .mission-body{display:none}
-.mission-head{padding:20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(224,187,98,.13)}
+.mission-head{
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-bottom:1px solid rgba(224,187,98,.13);
+}
 .mission-no{
-  width:54px;height:54px;min-width:54px;border-radius:18px;display:grid;place-items:center;font-size:28px;
-  border:1px solid rgba(224,187,98,.28);background:rgba(127,75,192,.12)
+  width:54px;height:54px;min-width:54px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  border:1px solid rgba(224,187,98,.28);
+  background:rgba(127,75,192,.12);
 }
 .mission-head h3{margin:0 0 3px;font-size:22px}
 .mission-head p{margin:0;color:var(--soft);font-size:13px}
 .lock-msg{margin-left:auto;font-size:12px;color:#bca9c9}
 .mission-body{padding:20px}
-.task-title{font-size:17px;font-weight:950;color:var(--gold2);margin-bottom:11px}
-.task-text{color:var(--soft);line-height:1.65;margin-bottom:14px}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.option{
-  border:1px solid rgba(176,122,229,.24);background:rgba(176,122,229,.07);color:var(--cream);
-  border-radius:16px;padding:13px;text-align:left;font-weight:800;cursor:pointer;transition:.18s;
-}
-.option:hover{transform:translateY(-2px);border-color:var(--gold)}
-.option.correct{background:rgba(115,185,142,.16);border-color:var(--green)}
-.option.wrong{background:rgba(212,108,126,.14);border-color:var(--red)}
-.feedback{
-  display:none;margin-top:12px;padding:12px 13px;border-radius:14px;line-height:1.55;font-size:13px;
-  border:1px solid rgba(224,187,98,.20);background:rgba(224,187,98,.06)
-}
-.feedback.show{display:block}
-.feedback.good{color:#cfe9d8}.feedback.bad{color:#f0c2ca}
-.next-btn,.complete-btn{
-  display:none;margin-top:14px;border:0;border-radius:999px;background:var(--gold);color:#1a0d28;
-  padding:10px 17px;font-weight:950;cursor:pointer;
-}
-.next-btn.show,.complete-btn.show{display:inline-block}
 
-.story-path{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.story-node{padding:10px 12px;border-radius:14px;border:1px solid rgba(176,122,229,.18);background:rgba(176,122,229,.06);font-size:13px;font-weight:850}
-.story-arrow{color:var(--gold2);font-weight:950}
-
-.sort-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sort-bin{min-height:155px;padding:13px;border-radius:17px;border:1px dashed rgba(176,122,229,.35);background:rgba(176,122,229,.045)}
-.sort-bin h4{margin:0 0 10px}
-.choice-chip{
-  display:block;width:100%;margin:7px 0;padding:10px;border-radius:13px;border:1px solid rgba(176,122,229,.20);
-  background:rgba(176,122,229,.08);color:var(--cream);text-align:left;cursor:pointer;font-weight:800;
-}
-.choice-chip.selected{opacity:.38}
-.bin-list{display:grid;gap:6px}
-.bin-item{padding:8px 9px;border-radius:11px;background:rgba(224,187,98,.08);border:1px solid rgba(224,187,98,.15);font-size:12px}
-
-.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.scenario{
-  border:1px solid rgba(176,122,229,.20);border-radius:18px;padding:14px;background:rgba(176,122,229,.055)
-}
-.scene-icon{font-size:50px;text-align:center;margin:6px}
-.scenario h4{margin:5px 0 7px;color:var(--gold2)}
-.scenario p{font-size:13px;color:var(--soft);line-height:1.55}
-.scene-answer{
-  width:100%;margin:5px 0;padding:9px;border-radius:12px;border:1px solid rgba(176,122,229,.20);
-  background:rgba(176,122,229,.07);color:var(--cream);text-align:left;cursor:pointer;font-weight:780
-}
-
-.potion{
-  position:relative;text-align:center;margin:12px auto 18px;width:150px;height:150px;border-radius:50%;
-  display:grid;place-items:center;font-size:65px;background:radial-gradient(circle,rgba(127,75,192,.28),rgba(29,12,49,.20));
-  border:1px solid rgba(224,187,98,.32);box-shadow:0 0 30px rgba(127,75,192,.22)
-}
-.potion.brew{animation:brew 1.2s ease-in-out}
-@keyframes brew{30%{transform:rotate(-8deg) scale(1.05)}60%{transform:rotate(8deg) scale(1.07)}}
-.potion-meter{display:flex;justify-content:center;gap:7px;margin-bottom:12px}
-.drop{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(176,122,229,.25)}
-.drop.on{background:var(--gold);box-shadow:0 0 12px rgba(224,187,98,.55)}
-
-.video-stage{
-  position:relative;border-radius:20px;border:1px solid rgba(176,122,229,.25);overflow:hidden;
-  background:linear-gradient(160deg,#26133a,#12091f);min-height:315px
-}
-.video-bar{display:flex;justify-content:space-between;padding:10px 13px;background:rgba(0,0,0,.28);font-size:12px;color:var(--soft)}
-.frames{position:relative;height:255px}
-.frame{
-  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:20px;text-align:center;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s
-}
-.frame.active{opacity:1;transform:scale(1)}
-.frame .bigscene{font-size:72px}
-.frame h4{font-size:20px;margin:10px 0 5px;color:var(--gold2)}
-.frame p{margin:0;max-width:550px;color:var(--soft);line-height:1.55}
-.video-controls{display:flex;justify-content:center;gap:8px;padding:13px}
-.play-btn,.scene-toggle{
-  border:1px solid rgba(224,187,98,.28);background:rgba(224,187,98,.08);color:var(--gold2);
-  border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer
-}
-.play-btn.primary{background:var(--gold);color:#1a0d28;border:0}
-
-.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-.vocab{
-  display:flex;align-items:center;gap:8px;padding:10px;border-radius:13px;border:1px solid rgba(176,122,229,.18);
-  background:rgba(176,122,229,.055)
-}
-.vocab strong{display:block;font-size:13px}.vocab small{color:var(--soft)}
-.speak{border:0;background:rgba(224,187,98,.12);color:var(--gold2);border-radius:50%;width:34px;height:34px;cursor:pointer}
-
-.oraltabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
-.oraltab{
-  border:1px solid rgba(176,122,229,.20);background:rgba(176,122,229,.06);color:var(--cream);
-  border-radius:999px;padding:8px 12px;font-weight:850;cursor:pointer
-}
-.oraltab.active{background:var(--gold);color:#1a0d28;border-color:var(--gold)}
-.oral-panel{display:none}.oral-panel.active{display:block}
-.question{
-  padding:14px;border-radius:15px;border:1px solid rgba(224,187,98,.24);background:rgba(224,187,98,.06);
-  font-weight:900;line-height:1.55;color:#f3e2b7
-}
-.scaffold{margin:13px 0;padding:13px;border-radius:15px;background:rgba(176,122,229,.055);border:1px solid rgba(176,122,229,.17)}
-.scaffold h4,.mq h4{margin:0 0 8px;color:var(--gold2)}
-.scaffold p{margin:6px 0;color:var(--soft);line-height:1.5}
-.mq{padding:13px;border-radius:15px;border:1px solid rgba(176,122,229,.17);background:rgba(176,122,229,.04)}
-.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0;color:var(--soft);font-size:13px}
-.check input{margin-top:3px;width:18px;height:18px}
-.timer-box{text-align:center;margin:14px 0}
-.timer{font-size:42px;font-weight:950;color:var(--gold2)}
-.timer-btn{
-  border:1px solid rgba(224,187,98,.28);background:rgba(224,187,98,.08);color:var(--gold2);
-  border-radius:999px;padding:9px 15px;font-weight:900;cursor:pointer
-}
-.recorder{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:13px}
-.rec-btn{
-  border:1px solid rgba(176,122,229,.23);background:rgba(176,122,229,.08);color:var(--cream);
-  border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer
-}
-.rec-btn.recording{background:rgba(212,108,126,.18);border-color:var(--red)}
-audio{width:100%;margin-top:12px}
-.record-note{font-size:12px;color:var(--soft);text-align:center;margin-top:8px}
-
-.badge-box{text-align:center;padding:25px 16px}
-.badge-big{font-size:75px;animation:badgeGlow 2.4s ease-in-out infinite}
-@keyframes badgeGlow{50%{transform:scale(1.08);filter:drop-shadow(0 0 18px rgba(224,187,98,.55))}}
-.badge-box h3{font-size:25px;margin:7px 0;color:var(--gold2)}
-.badge-box p{color:var(--soft);line-height:1.65}
-.reset{
-  border:1px solid rgba(176,122,229,.20);background:rgba(176,122,229,.07);color:var(--soft);
-  border-radius:999px;padding:8px 12px;cursor:pointer
-}
-.spark{position:fixed;z-index:999;pointer-events:none;color:var(--gold2);animation:burst .9s ease-out forwards}
-@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5) rotate(140deg)}}
-
-@media(max-width:680px){
-  .topbar{align-items:flex-start}.scoreboard{max-width:145px}
-  .intro-grid,.options,.sort-grid,.scenario-grid,.vocab-grid{grid-template-columns:1fr}
-  .mission-head{align-items:flex-start}.lock-msg{font-size:0}.lock-msg:after{content:"🔒";font-size:15px}
-  .frames{height:285px}
-}
-@media(prefers-reduced-motion:reduce){
-  body:before,.hero-seal,h1,.badge-big{animation:none}.frame{transition:none}
-}
-
-.score-pop{animation:scorePop .55s cubic-bezier(.2,.9,.2,1.2)}
-@keyframes scorePop{
-  0%{transform:scale(1)}
-  50%{transform:scale(1.28);color:#f5d98d;text-shadow:0 0 14px rgba(245,217,141,.75)}
-  100%{transform:scale(1)}
-}
-
-
-.scene-answer{-webkit-tap-highlight-color:rgba(224,187,98,.18);touch-action:manipulation;transition:.18s}
-.scene-answer:active{transform:scale(.985)}
-.scene-answer.correct{background:rgba(115,185,142,.20)!important;border-color:#73b98e!important;box-shadow:0 0 18px rgba(115,185,142,.12)}
-.scene-answer.wrong{background:rgba(212,108,126,.18)!important;border-color:#d46c7e!important}
-.scene-inline-feedback{display:none;margin-top:10px;padding:10px 11px;border-radius:12px;font-size:13px;line-height:1.5;border:1px solid rgba(224,187,98,.18)}
-.scene-inline-feedback.show{display:block}
-.scene-inline-feedback.good{color:#d8f1df;background:rgba(115,185,142,.09);border-color:rgba(115,185,142,.25)}
-.scene-inline-feedback.bad{color:#f5cbd2;background:rgba(212,108,126,.08);border-color:rgba(212,108,126,.23)}
-.mission4-next{display:none;width:100%;margin-top:14px;padding:11px 14px;border:0;border-radius:999px;background:var(--gold);color:#1a0d28;font-weight:950;cursor:pointer}
-.mission4-next.show{display:block}
-
-
-/* ===== Game upgrade ===== */
 .game-banner{
-  display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:13px 14px;border-radius:16px;
-  border:1px solid rgba(224,187,98,.22);background:linear-gradient(90deg,rgba(127,75,192,.13),rgba(224,187,98,.07))
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 16px;
+  padding:13px 14px;
+  border-radius:16px;
+  border:1px solid rgba(224,187,98,.22);
+  background:linear-gradient(90deg,rgba(127,75,192,.13),rgba(224,187,98,.07));
 }
 .game-banner .game-icon{font-size:34px}
 .game-banner strong{display:block;color:var(--gold2);font-size:15px}
 .game-banner span{display:block;color:var(--soft);font-size:12px;margin-top:2px}
 
-/* Monster battle */
+.feedback{
+  display:none;
+  margin-top:12px;
+  padding:12px 13px;
+  border-radius:14px;
+  line-height:1.55;
+  font-size:13px;
+  border:1px solid rgba(224,187,98,.20);
+  background:rgba(224,187,98,.06);
+}
+.feedback.show{display:block}
+.feedback.good{color:#cfe9d8}
+.feedback.bad{color:#f0c2ca}
+
+.complete-btn{
+  display:none;
+  margin-top:14px;
+  border:0;
+  border-radius:999px;
+  background:var(--gold);
+  color:#1a0d28;
+  padding:10px 17px;
+  font-weight:950;
+  cursor:pointer;
+}
+.complete-btn.show{display:inline-block}
+
+/* Mission 1 */
 .battle-arena{
-  position:relative;min-height:340px;border-radius:22px;overflow:hidden;padding:18px;
+  position:relative;
+  min-height:340px;
+  border-radius:22px;
+  overflow:hidden;
+  padding:18px;
   border:1px solid rgba(176,122,229,.25);
   background:
-   radial-gradient(circle at 50% 35%,rgba(176,122,229,.16),transparent 35%),
-   linear-gradient(180deg,#251238,#10081b 72%);
+    radial-gradient(circle at 50% 35%,rgba(176,122,229,.16),transparent 35%),
+    linear-gradient(180deg,#251238,#10081b 72%);
 }
 .battle-hud{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .hpbox{padding:9px 10px;border-radius:13px;background:rgba(0,0,0,.23);border:1px solid rgba(255,255,255,.08)}
@@ -291,7 +266,7 @@ audio{width:100%;margin-top:12px}
 .monster-avatar{
   display:inline-grid;place-items:center;width:140px;height:140px;border-radius:50%;font-size:86px;
   background:radial-gradient(circle,rgba(157,77,190,.25),rgba(0,0,0,.08));
-  filter:drop-shadow(0 0 18px rgba(157,77,190,.34));transition:.22s
+  filter:drop-shadow(0 0 18px rgba(157,77,190,.34));transition:.22s;
 }
 .monster-avatar.hit{animation:monsterHit .48s ease}
 .monster-avatar.attack{animation:monsterAttack .5s ease}
@@ -300,64 +275,54 @@ audio{width:100%;margin-top:12px}
 .battle-round{text-align:center;color:var(--gold2);font-weight:950;margin:4px 0 11px}
 .spell-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .spell-card{
-  min-height:70px;border-radius:15px;border:1px solid rgba(176,122,229,.24);
-  background:rgba(176,122,229,.07);color:var(--cream);padding:10px;font-weight:850;cursor:pointer;text-align:center
+  min-height:70px;
+  border-radius:15px;
+  border:1px solid rgba(176,122,229,.24);
+  background:rgba(176,122,229,.07);
+  color:var(--cream);
+  padding:10px;
+  font-weight:850;
+  cursor:pointer;
+  text-align:center;
 }
-.spell-card:hover{border-color:var(--gold)} .spell-card:active{transform:scale(.98)}
+.spell-card:hover{border-color:var(--gold)}
+.spell-card:active{transform:scale(.98)}
 .battle-msg{min-height:44px;text-align:center;padding:10px;color:var(--soft);font-size:13px}
-.damage-pop{
- position:absolute;left:50%;top:38%;font-size:28px;font-weight:950;color:var(--gold2);
- pointer-events:none;animation:damageFly .8s ease-out forwards
-}
-@keyframes damageFly{to{opacity:0;transform:translate(-50%,-70px) scale(1.35)}}
 
-/* Balloon shooting */
-.balloon-field{
-  position:relative;min-height:540px;border-radius:22px;overflow:hidden;border:1px solid rgba(176,122,229,.24);
-  background:linear-gradient(#1d1032,#27123e 58%,#132035);
+/* Mission 2 external game */
+.external-game{
+  border-radius:22px;
+  border:1px solid rgba(176,122,229,.24);
+  background:linear-gradient(160deg,rgba(54,25,86,.55),rgba(18,8,31,.88));
+  padding:22px;
+  text-align:center;
 }
-.balloon-field:before{
- content:"";position:absolute;inset:auto 0 0;height:110px;
- background:linear-gradient(transparent,rgba(85,127,99,.20));
+.external-game .balloon-icon{font-size:72px;margin:4px 0 8px}
+.external-game h4{margin:0 0 8px;color:var(--gold2);font-size:21px}
+.external-game p{margin:0 auto 16px;max-width:650px;color:var(--soft);line-height:1.6;font-size:13px}
+.external-launch{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#e6c263,#f5d98d);
+  color:#1a0d28;
+  text-decoration:none;
+  font-weight:950;
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
 }
-.balloon-score{
-  position:absolute;z-index:5;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;
-  padding:8px 11px;border-radius:999px;background:rgba(10,5,18,.56);border:1px solid rgba(224,187,98,.18);
-  font-size:12px;font-weight:900
+.external-note{
+  margin-top:13px;
+  padding:10px 12px;
+  border-radius:13px;
+  background:rgba(111,168,214,.07);
+  border:1px solid rgba(111,168,214,.17);
+  color:#cbddeb;
+  font-size:12px;
+  line-height:1.55;
 }
-.balloon{
-  position:absolute;width:112px;min-height:130px;border:0;background:transparent;color:#22112e;cursor:crosshair;
-  animation:floatBalloon 3.2s ease-in-out infinite;touch-action:manipulation
-}
-.balloon .bubble{
-  display:flex;align-items:center;justify-content:center;width:100px;min-height:106px;padding:12px 9px;
-  border-radius:52% 48% 50% 50%;background:linear-gradient(145deg,#f7df93,#d9a9ef);
-  box-shadow:inset 8px 8px 15px rgba(255,255,255,.20),0 9px 24px rgba(0,0,0,.23);
-  font-size:12px;line-height:1.35;font-weight:950;text-align:center
-}
-.balloon .string{width:1px;height:35px;background:rgba(255,255,255,.48);margin:auto}
-.balloon:nth-of-type(2n) .bubble{background:linear-gradient(145deg,#b8d9f4,#cda3eb)}
-.balloon:nth-of-type(3n) .bubble{background:linear-gradient(145deg,#f3b4c1,#f0d38b)}
-@keyframes floatBalloon{50%{transform:translateY(-13px) rotate(2deg)}}
-.balloon.popped{animation:popBalloon .34s ease-out forwards;pointer-events:none}
-@keyframes popBalloon{60%{transform:scale(1.23)}100%{transform:scale(.05);opacity:0}}
-.crosshair{
- position:absolute;z-index:8;width:44px;height:44px;border:2px solid rgba(245,217,141,.8);border-radius:50%;
- pointer-events:none;transform:translate(-50%,-50%);opacity:0
-}
-.crosshair:before,.crosshair:after{content:"";position:absolute;background:rgba(245,217,141,.85)}
-.crosshair:before{width:60px;height:1px;left:-10px;top:20px}.crosshair:after{height:60px;width:1px;top:-10px;left:20px}
-.crosshair.fire{animation:crossFire .45s ease-out}
-@keyframes crossFire{0%{opacity:1;transform:translate(-50%,-50%) scale(.55)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+#complete2{margin-left:auto;margin-right:auto}
 
-/* Potion lab */
-.ingredient-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.ingredient{
- border:1px solid rgba(176,122,229,.20);background:rgba(176,122,229,.065);color:var(--cream);
- border-radius:15px;padding:11px;text-align:center;cursor:pointer;font-weight:850
-}
-.ingredient.used{opacity:.35;pointer-events:none}.ingredient.badshake{animation:badShake .5s}
-@keyframes badShake{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+/* Mission 3 */
 .cauldron-wrap{text-align:center;margin:12px 0 16px}
 .cauldron{font-size:96px;display:inline-block;filter:drop-shadow(0 0 22px rgba(176,122,229,.28))}
 .cauldron.bubble{animation:cauldronBubble .75s ease}
@@ -365,276 +330,255 @@ audio{width:100%;margin-top:12px}
 .recipe-slots{display:flex;justify-content:center;gap:7px;margin-top:5px}
 .recipe-slot{width:24px;height:24px;border-radius:50%;border:1px solid rgba(224,187,98,.30);background:rgba(255,255,255,.06)}
 .recipe-slot.filled{background:var(--gold);box-shadow:0 0 14px rgba(224,187,98,.45)}
-
-/* Rescue mission */
-.rescue-map{
- position:relative;border-radius:22px;padding:18px;border:1px solid rgba(176,122,229,.22);
- background:linear-gradient(160deg,rgba(49,24,78,.48),rgba(17,8,29,.78))
+.ingredient-shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.ingredient{
+  border:1px solid rgba(176,122,229,.20);
+  background:rgba(176,122,229,.065);
+  color:var(--cream);
+  border-radius:15px;
+  padding:11px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:850;
 }
-.rescue-progress{display:flex;align-items:center;gap:7px;margin-bottom:14px}
-.rescue-step{flex:1;height:7px;border-radius:999px;background:rgba(255,255,255,.09)}
-.rescue-step.on{background:linear-gradient(90deg,var(--purple2),var(--gold))}
-.rescue-scene{display:none}.rescue-scene.active{display:block}
-.rescue-visual{text-align:center;font-size:78px;margin:8px 0}
-.rescue-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.rescue-tool{
- border:1px solid rgba(176,122,229,.22);border-radius:15px;background:rgba(176,122,229,.06);
- color:var(--cream);padding:11px;font-weight:850;cursor:pointer
+.ingredient.used{opacity:.35;pointer-events:none}
+.ingredient.badshake{animation:badShake .5s}
+@keyframes badShake{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+
+/* Mission 4 */
+.witch-rush{
+  position:relative;
+  border-radius:22px;
+  padding:18px;
+  border:1px solid rgba(176,122,229,.25);
+  background:
+    radial-gradient(circle at 50% 28%,rgba(163,82,203,.17),transparent 34%),
+    linear-gradient(165deg,rgba(48,22,79,.74),rgba(15,7,27,.94));
+  overflow:hidden;
 }
-.rescue-tool.good{background:rgba(115,185,142,.17);border-color:var(--green)}
-.rescue-tool.bad{background:rgba(212,108,126,.13);border-color:var(--red)}
-.rescue-dialogue{min-height:50px;margin-top:12px;padding:11px;border-radius:13px;background:rgba(0,0,0,.16);color:var(--soft);font-size:13px}
-
-/* Video clue hunt */
-.clue-board{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}
-.clue-card{
- position:relative;min-height:84px;border-radius:15px;border:1px solid rgba(176,122,229,.20);
- background:rgba(176,122,229,.055);color:var(--cream);padding:11px;cursor:pointer;font-weight:850
-}
-.clue-card.found{background:rgba(115,185,142,.14);border-color:var(--green)}
-.clue-card.decoy{animation:badShake .5s;background:rgba(212,108,126,.09);border-color:var(--red)}
-.clue-count{text-align:center;color:var(--gold2);font-weight:950;margin-top:10px}
-@media(max-width:620px){
- /* ===== Mission 2 mobile balloon fix ===== */
-@media(max-width:620px){
-
-  .spell-grid,
-  .ingredient-shelf,
-  .rescue-tools,
-  .clue-board{
-    grid-template-columns:1fr;
-  }
-
-  .balloon-field{
-    min-height:0;
-    height:auto;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:18px 10px;
-    padding:64px 10px 20px;
-    align-items:start;
-    overflow:hidden;
-  }
-
-  .balloon{
-    position:relative !important;
-    left:auto !important;
-    top:auto !important;
-
-    width:100%;
-    min-height:138px;
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-
-    z-index:2;
-    cursor:pointer;
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:transparent;
-  }
-
-  .balloon .bubble{
-    width:100%;
-    max-width:145px;
-    min-height:106px;
-    padding:11px 8px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:12px;
-    line-height:1.35;
-  }
-
-  .balloon .string{
-    height:28px;
-  }
-
-  .balloon-score{
-    z-index:5;
-  }
-
-  .crosshair{
-    z-index:8;
-  }
-}
-
-@media(max-width:380px){
-
-  .balloon-field{
-    gap:14px 8px;
-    padding-left:8px;
-    padding-right:8px;
-  }
-
-  .balloon .bubble{
-    font-size:11.5px;
-    padding:10px 6px;
-  }
-}
-}
-
-
-.voice-toggle{
-  border:1px solid var(--line);background:rgba(18,8,31,.82);color:var(--gold2);
-  border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer;white-space:nowrap;
-}
-.voice-toggle.off{opacity:.58;color:var(--soft)}
-.speakable-choice{position:relative;padding-right:44px!important}
-.speaker-badge{
-  position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(245,217,141,.13);border:1px solid rgba(245,217,141,.24);
-  color:var(--gold2);font-size:15px;pointer-events:none;
-}
-.balloon.speakable-choice{padding-right:0!important}
-.balloon .speaker-badge{
-  right:0;top:9px;transform:none;width:27px;height:27px;
-  background:rgba(25,11,43,.72);z-index:4
-}
-.voice-hint{
-  margin:10px auto 0;max-width:760px;text-align:center;color:#ead7fa;
-  font-size:12.5px;line-height:1.55
-}
-.voice-wave{animation:voiceWave .5s ease}
-@keyframes voiceWave{
-  0%{box-shadow:0 0 0 0 rgba(245,217,141,.55)}
-  100%{box-shadow:0 0 0 12px rgba(245,217,141,0)}
-}
-@media(max-width:620px){
-  .topbar{flex-wrap:wrap}
-  .voice-toggle{order:3;width:100%;text-align:center}
-}
-
-
-/* Mission 4: Witch antidote vs poison game */
-.witch-lab{position:relative;border-radius:22px;padding:18px;border:1px solid rgba(176,122,229,.24);
-background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow:hidden}
-.witch-lab:before{content:"";position:absolute;inset:auto -10% -30% -10%;height:180px;background:radial-gradient(circle,rgba(157,77,190,.22),transparent 60%)}
-.witch-top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:12px;position:relative;z-index:1}
-.witch-status{display:flex;gap:10px;flex-wrap:wrap}
-.witch-badge{padding:8px 11px;border-radius:999px;border:1px solid rgba(224,187,98,.22);background:rgba(0,0,0,.18);font-weight:900;font-size:12px;color:var(--soft)}
-.cauldron-stage{text-align:center;position:relative;z-index:1;margin:6px 0 12px}
-.witch-cauldron{font-size:96px;display:inline-block;filter:drop-shadow(0 0 18px rgba(176,122,229,.28));transition:.25s}
-.witch-cauldron.good{animation:brewGood .7s ease}
-.witch-cauldron.bad{animation:brewBad .7s ease}
-@keyframes brewGood{40%{transform:translateY(-6px) scale(1.08) rotate(-4deg)}70%{transform:scale(.98) rotate(2deg)}}
-@keyframes brewBad{25%,75%{transform:translateX(-10px)}50%{transform:translateX(10px) rotate(3deg)}}
-.spark-reward{margin-top:8px;font-size:13px;color:var(--gold2);font-weight:900;min-height:22px}
-.poison-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:1}
-.poison-card{position:relative;border-radius:18px;border:1px solid rgba(176,122,229,.22);background:rgba(176,122,229,.07);padding:14px 14px 14px 16px;color:var(--cream);text-align:left;cursor:pointer;min-height:84px;font-weight:850}
-.poison-card .mini{display:block;color:var(--soft);font-size:12px;font-weight:700;margin-top:6px;line-height:1.45}
-.poison-card.good{background:rgba(115,185,142,.18);border-color:#73b98e;box-shadow:0 0 18px rgba(115,185,142,.12)}
-.poison-card.bad{background:rgba(212,108,126,.15);border-color:#d46c7e;box-shadow:0 0 18px rgba(212,108,126,.14)}
-.poison-card.used{opacity:.55;pointer-events:none}
-.poison-card:active{transform:scale(.985)}
-.prize-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 2px;position:relative;z-index:1}
-.prize-pill{padding:8px 10px;border-radius:999px;font-size:12px;font-weight:900;border:1px solid rgba(224,187,98,.22);background:rgba(0,0,0,.16)}
-.prize-pill.good{color:#dff5e6;border-color:rgba(115,185,142,.35);background:rgba(115,185,142,.10)}
-.prize-pill.bad{color:#ffd6de;border-color:rgba(212,108,126,.35);background:rgba(212,108,126,.10)}
-.witch-dialogue{margin-top:12px;padding:12px 13px;border-radius:14px;background:rgba(0,0,0,.18);min-height:58px;color:var(--soft);font-size:13px;line-height:1.6;position:relative;z-index:1}
-.witch-feedback-tag{display:inline-block;margin-top:6px;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:900}
-.witch-feedback-tag.good{background:rgba(115,185,142,.16);color:#dff5e6}
-.witch-feedback-tag.bad{background:rgba(212,108,126,.16);color:#ffd6de}
-@media(max-width:620px){.poison-grid{grid-template-columns:1fr}.witch-top{grid-template-columns:1fr}}
-
-
-/* ===== Mission 4 V5: Witch rush challenge ===== */
-.witch-rush{position:relative;border-radius:22px;padding:18px;border:1px solid rgba(176,122,229,.25);background:radial-gradient(circle at 50% 28%,rgba(163,82,203,.17),transparent 34%),linear-gradient(165deg,rgba(48,22,79,.74),rgba(15,7,27,.94));overflow:hidden}
-.witch-rush:after{content:"";position:absolute;inset:auto -15% -110px;height:210px;background:radial-gradient(circle,rgba(111,53,151,.28),transparent 65%);pointer-events:none}
 .rush-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:relative;z-index:2}
 .rush-stat{padding:8px 7px;border-radius:13px;border:1px solid rgba(224,187,98,.20);background:rgba(0,0,0,.21);text-align:center;font-size:11px;color:var(--soft)}
 .rush-stat b{display:block;color:var(--gold2);font-size:18px;margin-top:2px}
-.witch-character{text-align:center;font-size:58px;margin:10px 0 -4px;position:relative;z-index:2}
-.rush-cauldron{text-align:center;font-size:94px;position:relative;z-index:2;filter:drop-shadow(0 0 24px rgba(176,122,229,.34))}
-.rush-cauldron.good{animation:rushGood .58s ease}.rush-cauldron.bad{animation:rushBad .62s ease}
-@keyframes rushGood{35%{transform:translateY(-8px) scale(1.10) rotate(-4deg)}70%{transform:scale(.98) rotate(2deg)}}
-@keyframes rushBad{20%,60%{transform:translateX(-12px) rotate(-5deg)}40%,80%{transform:translateX(12px) rotate(5deg)}}
-.potion-reveal{position:relative;z-index:2;margin:12px auto;max-width:590px;min-height:160px;border-radius:22px;border:1px solid rgba(176,122,229,.24);background:rgba(176,122,229,.065);display:flex;align-items:center;justify-content:center;text-align:center;padding:17px}
-.potion-choice{width:100%;border:0;background:transparent;color:var(--cream);cursor:pointer;font-weight:900;font-size:17px;line-height:1.55;padding:12px 45px 12px 12px;position:relative}
-.potion-choice .potion-icon{display:block;font-size:50px;margin-bottom:8px}.potion-choice .mini{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-top:7px}
-.potion-choice.correct-flash{animation:correctFlash .55s ease}.potion-choice.wrong-flash{animation:wrongFlash .55s ease}
-@keyframes correctFlash{50%{filter:drop-shadow(0 0 16px rgba(115,185,142,.75));transform:scale(1.035)}}
-@keyframes wrongFlash{25%,75%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
-.rush-feedback{position:relative;z-index:2;min-height:62px;padding:11px 13px;border-radius:14px;background:rgba(0,0,0,.20);color:var(--soft);line-height:1.55;font-size:13px}
-.reward-shelf{position:relative;z-index:2;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}.reward-token{padding:7px 9px;border-radius:999px;border:1px solid rgba(224,187,98,.22);background:rgba(224,187,98,.08);font-size:12px;font-weight:900;color:var(--gold2)}
-.rush-start{display:block;margin:12px auto 0;border:0;border-radius:999px;background:var(--gold);color:#1a0d28;padding:11px 18px;font-weight:950;cursor:pointer;position:relative;z-index:2}.rush-start.running{background:rgba(224,187,98,.14);color:var(--gold2);border:1px solid rgba(224,187,98,.25)}
-.smoke-burst,.gift-burst{position:absolute;left:50%;top:48%;z-index:8;pointer-events:none}.smoke-burst{font-size:62px;animation:smokeBurst .85s ease-out forwards}.gift-burst{font-size:58px;animation:giftBurst .85s ease-out forwards}
-@keyframes smokeBurst{0%{opacity:1;transform:translate(-50%,-20%) scale(.4)}100%{opacity:0;transform:translate(-50%,-130%) scale(1.55)}}
-@keyframes giftBurst{0%{opacity:1;transform:translate(-50%,0) scale(.4)}100%{opacity:0;transform:translate(-50%,-120%) scale(1.4) rotate(8deg)}}
-/* ===== Mission 6 V5: Oral practice lab ===== */
-.oral-intro{margin-bottom:14px;padding:13px 14px;border-radius:16px;border:1px solid rgba(224,187,98,.22);background:linear-gradient(90deg,rgba(176,122,229,.10),rgba(224,187,98,.06));color:var(--soft);font-size:13px;line-height:1.6}
-.question-card{border-radius:18px;padding:15px;border:1px solid rgba(224,187,98,.24);background:rgba(224,187,98,.055)}
-.question-row{display:flex;gap:10px;align-items:flex-start}.question-text{font-size:17px;line-height:1.6;font-weight:950;color:#f5e4b8;flex:1}
-.listen-q{min-width:44px;height:44px;border-radius:50%;border:1px solid rgba(224,187,98,.28);background:rgba(224,187,98,.10);color:var(--gold2);cursor:pointer;font-size:19px}
-.vocab-box{margin:13px 0;padding:13px;border-radius:16px;border:1px solid rgba(176,122,229,.18);background:rgba(176,122,229,.045)}.vocab-box h4{margin:0 0 9px;color:var(--gold2)}
-.oral-vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.oral-vocab{position:relative;border:1px solid rgba(176,122,229,.19);background:rgba(176,122,229,.065);color:var(--cream);border-radius:13px;padding:10px 39px 10px 11px;text-align:left;cursor:pointer}.oral-vocab strong{display:block;font-size:13px}.oral-vocab small{display:block;color:var(--soft);font-size:11px;margin-top:3px}.oral-vocab:after{content:"🔊";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:15px}
-.answer-plan{display:grid;gap:6px;margin-top:8px}.answer-plan p{margin:0;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.035);color:var(--soft);font-size:13px}
-.q-practice{margin-top:14px;padding:14px;border-radius:17px;border:1px solid rgba(176,122,229,.19);background:rgba(8,4,14,.20)}.q-practice-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.q-practice-title strong{color:var(--gold2)}
-.practice-timer{font-size:25px;font-weight:950;color:var(--gold2);text-align:center;margin:7px 0}.practice-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.practice-btn{border:1px solid rgba(176,122,229,.22);background:rgba(176,122,229,.075);color:var(--cream);border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}.practice-btn.primary{background:var(--gold);color:#1a0d28;border:0}.practice-btn.recording{background:rgba(212,108,126,.17);border-color:var(--red)}
-.q-audio{width:100%;margin-top:10px;display:none}.transcript-box{display:none;margin-top:10px;padding:10px 11px;border-radius:13px;background:rgba(111,168,214,.07);border:1px solid rgba(111,168,214,.18);font-size:12px;color:var(--soft);line-height:1.55}.transcript-box.show{display:block}
-.score-card{display:none;margin-top:11px;padding:13px;border-radius:16px;border:1px solid rgba(224,187,98,.24);background:linear-gradient(145deg,rgba(224,187,98,.075),rgba(176,122,229,.055))}.score-card.show{display:block}.score-main{display:flex;align-items:center;gap:12px}.score-circle{width:76px;height:76px;min-width:76px;border-radius:50%;display:grid;place-items:center;border:3px solid rgba(224,187,98,.45);background:rgba(224,187,98,.08);color:var(--gold2);font-size:23px;font-weight:950}.score-detail{flex:1}.score-bar-row{display:grid;grid-template-columns:75px 1fr 34px;gap:7px;align-items:center;margin:5px 0;font-size:11px;color:var(--soft)}.mini-score-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.mini-score-fill{height:100%;background:linear-gradient(90deg,var(--purple2),var(--gold))}.score-feedback{margin-top:10px;padding-top:9px;border-top:1px solid rgba(224,187,98,.14);font-size:12px;color:var(--soft);line-height:1.55}.practice-note{font-size:11px;color:#bba9ca;text-align:center;margin-top:8px;line-height:1.5}.oral-finish-status{margin-top:14px;padding:11px;border-radius:14px;border:1px solid rgba(176,122,229,.18);background:rgba(176,122,229,.045);color:var(--soft);font-size:12px;text-align:center}
-@media(max-width:620px){.rush-hud{grid-template-columns:repeat(2,1fr)}.oral-vocab-grid{grid-template-columns:1fr}.score-main{align-items:flex-start}.score-circle{width:66px;height:66px;min-width:66px}}
-
-
-/* Mission 4 V6: accept-or-skip decision controls */
-.rush-decision{
-  position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;
-  max-width:590px;margin:10px auto 0
+.witch-character{text-align:center;font-size:58px;margin:10px 0 -4px}
+.rush-cauldron{text-align:center;font-size:94px;filter:drop-shadow(0 0 24px rgba(176,122,229,.34))}
+.potion-reveal{
+  margin:12px auto;
+  max-width:590px;
+  min-height:160px;
+  border-radius:22px;
+  border:1px solid rgba(176,122,229,.24);
+  background:rgba(176,122,229,.065);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:17px;
 }
+.potion-choice{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--cream);
+  cursor:pointer;
+  font-weight:900;
+  font-size:17px;
+  line-height:1.55;
+  padding:12px;
+}
+.potion-choice .potion-icon{display:block;font-size:50px;margin-bottom:8px}
+.potion-choice .mini{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-top:7px}
+.rush-decision{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:590px;margin:10px auto 0}
 .rush-action{
-  min-height:52px;border-radius:16px;border:1px solid rgba(224,187,98,.24);
-  font-weight:950;font-size:15px;cursor:pointer;transition:.18s;touch-action:manipulation
+  min-height:52px;
+  border-radius:16px;
+  border:1px solid rgba(224,187,98,.24);
+  font-weight:950;
+  font-size:15px;
+  cursor:pointer;
 }
-.rush-action:active{transform:scale(.98)}
-.rush-action:disabled{opacity:.42;cursor:not-allowed}
 .rush-action.take{background:linear-gradient(145deg,#e6c263,#f3d98e);color:#1a0d28}
-.rush-action.skip{background:rgba(176,122,229,.10);color:var(--cream);border-color:rgba(176,122,229,.28)}
-.rush-action.skip.safe{animation:safeSkip .55s ease}
-@keyframes safeSkip{50%{background:rgba(115,185,142,.23);border-color:#73b98e;box-shadow:0 0 18px rgba(115,185,142,.18)}}
-.rush-action.take.poisoned{animation:poisonTake .55s ease}
-@keyframes poisonTake{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px);background:rgba(212,108,126,.24)}}
-.rush-skip-stat{color:#dff5e6!important}
-@media(max-width:480px){.rush-decision{grid-template-columns:1fr}}
-
-
-.learning-map{
-  margin:18px 0 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px
+.rush-action.skip{background:rgba(176,122,229,.10);color:var(--cream)}
+.rush-feedback{
+  min-height:62px;
+  margin-top:10px;
+  padding:11px 13px;
+  border-radius:14px;
+  background:rgba(0,0,0,.20);
+  color:var(--soft);
+  line-height:1.55;
+  font-size:13px;
 }
-.learning-map div{
-  padding:10px;border-radius:14px;border:1px solid rgba(176,122,229,.18);
-  background:rgba(176,122,229,.045);text-align:center;font-size:12px;color:var(--soft)
+.reward-shelf{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.reward-token{padding:7px 9px;border-radius:999px;border:1px solid rgba(224,187,98,.22);background:rgba(224,187,98,.08);font-size:12px;font-weight:900;color:var(--gold2)}
+.rush-start{display:block;margin:12px auto 0;border:0;border-radius:999px;background:var(--gold);color:#1a0d28;padding:11px 18px;font-weight:950;cursor:pointer}
+
+/* Mission 5 */
+.video-stage{
+  position:relative;
+  border-radius:20px;
+  border:1px solid rgba(176,122,229,.25);
+  overflow:hidden;
+  background:linear-gradient(160deg,#26133a,#12091f);
+  min-height:315px;
 }
-.learning-map b{display:block;color:var(--gold2);font-size:12px;margin-bottom:3px}
+.video-bar{display:flex;justify-content:space-between;padding:10px 13px;background:rgba(0,0,0,.28);font-size:12px;color:var(--soft)}
+.frames{position:relative;height:255px}
+.frame{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  opacity:0;
+  transform:scale(.97);
+  transition:opacity .45s,transform .45s;
+}
+.frame.active{opacity:1;transform:scale(1)}
+.frame .bigscene{font-size:72px}
+.frame h4{font-size:20px;margin:10px 0 5px;color:var(--gold2)}
+.frame p{margin:0;max-width:550px;color:var(--soft);line-height:1.55}
+.video-controls{display:flex;justify-content:center;gap:8px;padding:13px}
+.play-btn,.scene-toggle{
+  border:1px solid rgba(224,187,98,.28);
+  background:rgba(224,187,98,.08);
+  color:var(--gold2);
+  border-radius:999px;
+  padding:9px 14px;
+  font-weight:900;
+  cursor:pointer;
+}
+.play-btn.primary{background:var(--gold);color:#1a0d28;border:0}
+.clue-board{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:13px}
+.clue-card{
+  min-height:84px;
+  border-radius:15px;
+  border:1px solid rgba(176,122,229,.20);
+  background:rgba(176,122,229,.055);
+  color:var(--cream);
+  padding:11px;
+  cursor:pointer;
+  font-weight:850;
+}
+.clue-card.found{background:rgba(115,185,142,.14);border-color:var(--green)}
+.clue-count{text-align:center;color:var(--gold2);font-weight:950;margin-top:10px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.vocab{display:flex;align-items:center;gap:8px;padding:10px;border-radius:13px;border:1px solid rgba(176,122,229,.18);background:rgba(176,122,229,.055)}
+.vocab strong{display:block;font-size:13px}
+.vocab small{color:var(--soft)}
+.speak{border:0;background:rgba(224,187,98,.12);color:var(--gold2);border-radius:50%;width:34px;height:34px;cursor:pointer}
+
+/* Mission 6 */
+.oral-intro{
+  margin-bottom:14px;
+  padding:13px 14px;
+  border-radius:16px;
+  border:1px solid rgba(224,187,98,.22);
+  background:linear-gradient(90deg,rgba(176,122,229,.10),rgba(224,187,98,.06));
+  color:var(--soft);
+  font-size:13px;
+  line-height:1.6;
+}
+.oraltabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.oraltab{
+  border:1px solid rgba(176,122,229,.20);
+  background:rgba(176,122,229,.06);
+  color:var(--cream);
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:850;
+  cursor:pointer;
+}
+.oraltab.active{background:var(--gold);color:#1a0d28}
+.oral-panel{display:none}
+.oral-panel.active{display:block}
+.question-card{border-radius:18px;padding:15px;border:1px solid rgba(224,187,98,.24);background:rgba(224,187,98,.055)}
+.question-row{display:flex;gap:10px;align-items:flex-start}
+.question-text{font-size:17px;line-height:1.6;font-weight:950;color:#f5e4b8;flex:1}
+.listen-q{min-width:44px;height:44px;border-radius:50%;border:1px solid rgba(224,187,98,.28);background:rgba(224,187,98,.10);color:var(--gold2);cursor:pointer;font-size:19px}
+.scaffold,.mq{margin:13px 0;padding:13px;border-radius:15px;background:rgba(176,122,229,.055);border:1px solid rgba(176,122,229,.17)}
+.scaffold h4,.mq h4{margin:0 0 8px;color:var(--gold2)}
+.scaffold p{margin:6px 0;color:var(--soft);line-height:1.5}
+.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0;color:var(--soft);font-size:13px}
+.check input{margin-top:3px;width:18px;height:18px}
+.q-practice{margin-top:14px;padding:14px;border-radius:17px;border:1px solid rgba(176,122,229,.19);background:rgba(8,4,14,.20)}
+.practice-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.practice-btn{border:1px solid rgba(176,122,229,.22);background:rgba(176,122,229,.075);color:var(--cream);border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}
+.practice-btn.primary{background:var(--gold);color:#1a0d28;border:0}
+.practice-btn.recording{background:rgba(212,108,126,.17);border-color:var(--red)}
+.q-audio{width:100%;margin-top:10px;display:none}
+.practice-note{font-size:11px;color:#bba9ca;text-align:center;margin-top:8px;line-height:1.5}
+.oral-finish-status{margin-top:14px;padding:11px;border-radius:14px;border:1px solid rgba(176,122,229,.18);background:rgba(176,122,229,.045);color:var(--soft);font-size:12px;text-align:center}
+
+/* Exit */
 .exit-ticket{
-  position:relative;margin:30px 0;border-radius:25px;border:1px solid rgba(224,187,98,.34);
+  position:relative;
+  margin:30px 0;
+  border-radius:25px;
+  border:1px solid rgba(224,187,98,.34);
   background:linear-gradient(160deg,rgba(224,187,98,.08),rgba(64,28,102,.20),rgba(19,8,32,.92));
-  overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.30)
+  overflow:hidden;
+  box-shadow:0 18px 42px rgba(0,0,0,.30);
 }
 .exit-ticket.locked{filter:saturate(.45);opacity:.55}
 .exit-ticket.locked .exit-body{display:none}
 .exit-head{padding:20px;display:flex;align-items:center;gap:13px;border-bottom:1px solid rgba(224,187,98,.15)}
-.exit-head .ticket{font-size:35px}.exit-head h3{margin:0;color:var(--gold2);font-size:23px}.exit-head p{margin:3px 0 0;color:var(--soft);font-size:12px}
-.exit-body{padding:20px}.exit-step{padding:14px;border-radius:16px;border:1px solid rgba(176,122,229,.17);background:rgba(176,122,229,.045);margin:10px 0}
-.exit-step h4{margin:0 0 9px;color:#f2dfaf}.exit-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exit-head .ticket{font-size:35px}
+.exit-head h3{margin:0;color:var(--gold2);font-size:23px}
+.exit-head p{margin:3px 0 0;color:var(--soft);font-size:12px}
+.exit-body{padding:20px}
+.exit-step{padding:14px;border-radius:16px;border:1px solid rgba(176,122,229,.17);background:rgba(176,122,229,.045);margin:10px 0}
+.exit-step h4{margin:0 0 9px;color:#f2dfaf}
+.exit-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .exit-btn{border:1px solid rgba(176,122,229,.20);background:rgba(176,122,229,.065);color:var(--cream);border-radius:13px;padding:10px;text-align:left;font-weight:850;cursor:pointer}
-.exit-btn.good{background:rgba(115,185,142,.16);border-color:var(--green)}.exit-btn.bad{background:rgba(212,108,126,.13);border-color:var(--red)}
+.exit-btn.good{background:rgba(115,185,142,.16);border-color:var(--green)}
+.exit-btn.bad{background:rgba(212,108,126,.13);border-color:var(--red)}
 .exit-feedback{min-height:30px;color:var(--soft);font-size:12px;line-height:1.5;margin-top:7px}
 .exit-report{display:none;margin-top:15px;padding:16px;border-radius:18px;border:1px solid rgba(224,187,98,.25);background:rgba(224,187,98,.055)}
-.exit-report.show{display:block}.exit-report h4{margin:0 0 10px;color:var(--gold2);font-size:19px}
-.report-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(224,187,98,.11);font-size:13px}.report-row:last-child{border:0}
+.exit-report.show{display:block}
+.report-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(224,187,98,.11);font-size:13px}
 .report-next{margin-top:10px;color:var(--soft);font-size:12px;line-height:1.55}
 .screenshot-note{text-align:center;margin-top:12px;padding:9px;border-radius:12px;background:rgba(111,168,214,.07);color:#cbddeb;font-size:12px}
-@media(max-width:650px){.learning-map{grid-template-columns:1fr 1fr}.exit-choice{grid-template-columns:1fr}}
 
+/* Badge */
+.badge-box{text-align:center;padding:25px 16px}
+.badge-big{font-size:75px;animation:badgeGlow 2.4s ease-in-out infinite}
+@keyframes badgeGlow{50%{transform:scale(1.08);filter:drop-shadow(0 0 18px rgba(224,187,98,.55))}}
+.badge-box h3{font-size:25px;margin:7px 0;color:var(--gold2)}
+.badge-box p{color:var(--soft);line-height:1.65}
+.reset{border:1px solid rgba(176,122,229,.20);background:rgba(176,122,229,.07);color:var(--soft);border-radius:999px;padding:8px 12px;cursor:pointer}
+.spark{position:fixed;z-index:999;pointer-events:none;color:var(--gold2);animation:burst .9s ease-out forwards}
+@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5) rotate(140deg)}}
+.score-pop{animation:scorePop .55s cubic-bezier(.2,.9,.2,1.2)}
+@keyframes scorePop{50%{transform:scale(1.28);color:#f5d98d;text-shadow:0 0 14px rgba(245,217,141,.75)}}
+
+/* Responsive */
+@media(max-width:680px){
+  .topbar{align-items:flex-start;flex-wrap:wrap}
+  .scoreboard{max-width:150px}
+  .voice-toggle{order:3;width:100%}
+  .intro-grid,.spell-grid,.ingredient-shelf,.clue-board,.vocab-grid,.exit-choice{grid-template-columns:1fr}
+  .learning-map{grid-template-columns:1fr 1fr}
+  .mission-head{align-items:flex-start}
+  .lock-msg{font-size:0}
+  .lock-msg:after{content:"🔒";font-size:15px}
+  .frames{height:285px}
+  .rush-hud{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .rush-decision{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.hero-seal,h1,.badge-big{animation:none}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
   <div class="topbar">
     <a class="back" href="../">← Unit 列表</a>
     <div class="scoreboard">
@@ -642,7 +586,7 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
       <span class="score">💎 宝石 <b id="gems">0</b>/6</span>
     </div>
     <button class="voice-toggle" id="voiceToggle" type="button">🔊 语音辅助：开</button>
-    <button class="music" id="music">♫ 音乐</button>
+    <button class="music" id="music" type="button">♫ 音乐</button>
   </div>
 
   <header class="hero">
@@ -652,7 +596,7 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
     <h2>《同学之间》× CCE × Oral 魔法任务</h2>
     <p>不同的生活经历、习惯和性格，会影响我们的想法和感受。通过华文课文、CCE 情境和录像口试任务，学习尊重不同的想法、关心同学的感受，并用华文表达价值观。</p>
     <div class="bridge">📖 CL → ❤️ CCE → 🌱 我的生活 → 🎬 录像观察 → 🎤 Oral → 🎫 Exit Ticket</div>
-    <div class="voice-hint">🔊 看不懂字也没关系：点击有 🔊 的选项，网页会把华文读给你听。</div>
+    <div class="voice-hint">🔊 看不懂字也没关系：点击有 🔊 的按钮，网页会把华文读给你听。</div>
     <div class="progress-shell">
       <div class="progress-top"><span>魔法学习进度</span><span id="progressText">0 / 6 Missions</span></div>
       <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
@@ -679,72 +623,115 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
   <section class="mission" id="m1" data-mission="1">
     <div class="mission-head">
       <div class="mission-no">📖</div>
-      <div><h3>Mission 1 · 《同学之间》侦探任务</h3><p>从华文课文找出“友好相处”的关键魔法。</p></div>
+      <div>
+        <h3>Mission 1 · 《同学之间》侦探任务</h3>
+        <p>从华文课文找出“友好相处”的关键魔法。</p>
+      </div>
     </div>
     <div class="mission-body">
-      <div class="game-banner"><div class="game-icon">👾</div><div><strong>打怪兽游戏：击退“误会怪兽”</strong><span>连续用正确的沟通魔法攻击 3 次，才能打败怪兽。</span></div></div>
+      <div class="game-banner">
+        <div class="game-icon">👾</div>
+        <div>
+          <strong>打怪兽游戏：击退“误会怪兽”</strong>
+          <span>连续用正确的沟通魔法攻击 3 次，才能打败怪兽。</span>
+        </div>
+      </div>
+
       <div class="battle-arena" id="battleArena">
         <div class="battle-hud">
-          <div class="hpbox"><div class="hpbox-top"><span>🧙 你</span><span id="heroHpText">3 ❤️</span></div><div class="hpbar"><div class="hpfill" id="heroHp"></div></div></div>
-          <div class="hpbox"><div class="hpbox-top"><span>👾 误会怪兽</span><span id="monsterHpText">3 💜</span></div><div class="hpbar"><div class="hpfill monster" id="monsterHp"></div></div></div>
+          <div class="hpbox">
+            <div class="hpbox-top"><span>🧙 你</span><span id="heroHpText">3 ❤️</span></div>
+            <div class="hpbar"><div class="hpfill" id="heroHp"></div></div>
+          </div>
+          <div class="hpbox">
+            <div class="hpbox-top"><span>👾 误会怪兽</span><span id="monsterHpText">3 💜</span></div>
+            <div class="hpbar"><div class="hpfill monster" id="monsterHp"></div></div>
+          </div>
         </div>
         <div class="monster-stage"><div class="monster-avatar" id="monsterAvatar">👾</div></div>
         <div class="battle-round" id="battleRound">Round 1 / 3</div>
         <div class="spell-grid" id="spellGrid"></div>
         <div class="battle-msg" id="battleMsg">选择最合适的“同学相处魔法”攻击怪兽！</div>
       </div>
+
       <button class="complete-btn" id="complete1">✅ Mission 1 完成</button>
-</div>
+    </div>
   </section>
 
   <!-- Mission 2 -->
-  <div class="game-banner">
-  <div class="game-icon">🎈</div>
-  <div>
-    <strong>射气球游戏：找出“理解别人”的价值气球</strong>
-    <span>进入新的气球挑战，找出 5 个正确的价值气球！</span>
-  </div>
-</div>
+  <section class="mission locked" id="m2" data-mission="2">
+    <div class="mission-head">
+      <div class="mission-no">🪞</div>
+      <div>
+        <h3>Mission 2 · 不同经历魔法镜</h3>
+        <p>同一个班级，也可能有不同习惯、性格和生活经历。</p>
+      </div>
+      <span class="lock-msg">🔒 完成上一关解锁</span>
+    </div>
 
-<div style="text-align:center; padding:20px 0;">
-  <a
-    href="./mission2-balloon.html"
-    style="
-      display:inline-block;
-      padding:14px 24px;
-      border-radius:999px;
-      background:#e0bb62;
-      color:#1a0d28;
-      text-decoration:none;
-      font-weight:950;
-      font-size:17px;
-    "
-  >
-    🎈 开始 Mission 2 气球挑战
-  </a>
-</div>
+    <div class="mission-body">
+      <div class="game-banner">
+        <div class="game-icon">🎈</div>
+        <div>
+          <strong>射气球游戏：找出“理解别人”的价值气球</strong>
+          <span>找出 5 个正确的价值气球。完成后网页会自动回到 Unit 7，并解锁 Mission 3。</span>
+        </div>
+      </div>
 
-<div class="feedback" id="fb-balloon"></div>
+      <div class="external-game">
+        <div class="balloon-icon">🎈✨🎈</div>
+        <h4>Mission 2 气球挑战</h4>
+        <p>点击下面按钮进入气球游戏。完成 5 个正确价值气球后，系统会记录你的进度，并自动回到 Mission 3。</p>
 
-<button class="complete-btn" id="complete2">
-  ✅ Mission 2 完成
-</button>
-</div>
+        <a
+          class="external-launch"
+          id="mission2Launch"
+          href="./mission2-balloon.html"
+        >🎯 开始 Mission 2 气球挑战</a>
+
+        <div class="external-note">
+          ✅ 完成气球挑战后，不需要再按其他按钮。系统会自动保存 Mission 2，并解锁 Mission 3。
+        </div>
+
+        <button class="complete-btn" id="complete2" type="button" disabled>
+          ✅ Mission 2 已完成
+        </button>
+      </div>
+
+      <div class="feedback" id="fb-mission2"></div>
+    </div>
   </section>
 
   <!-- Mission 3 -->
   <section class="mission locked" id="m3" data-mission="3">
     <div class="mission-head">
       <div class="mission-no">🧪</div>
-      <div><h3>Mission 3 · 尊重与关爱魔法药水</h3><p>选择正确行动，调出“友好相处药水”。</p></div>
+      <div>
+        <h3>Mission 3 · 尊重与关爱魔法药水</h3>
+        <p>选择正确行动，调出“友好相处药水”。</p>
+      </div>
       <span class="lock-msg">🔒 完成上一关解锁</span>
     </div>
+
     <div class="mission-body">
-      <div class="game-banner"><div class="game-icon">🧙‍♀️</div><div><strong>女巫魔法药水：调出“友好相处药水”</strong><span>从材料架加入 4 种正确的价值材料。错误材料会让药水冒黑烟。</span></div></div>
+      <div class="game-banner">
+        <div class="game-icon">🧙‍♀️</div>
+        <div>
+          <strong>女巫魔法药水：调出“友好相处药水”</strong>
+          <span>从材料架加入 4 种正确的价值材料。</span>
+        </div>
+      </div>
+
       <div class="cauldron-wrap">
         <div class="cauldron" id="gameCauldron">🫕</div>
-        <div class="recipe-slots" id="recipeSlots"><span class="recipe-slot"></span><span class="recipe-slot"></span><span class="recipe-slot"></span><span class="recipe-slot"></span></div>
+        <div class="recipe-slots" id="recipeSlots">
+          <span class="recipe-slot"></span>
+          <span class="recipe-slot"></span>
+          <span class="recipe-slot"></span>
+          <span class="recipe-slot"></span>
+        </div>
       </div>
+
       <div class="ingredient-shelf" id="ingredientShelf">
         <button class="ingredient" data-good="true">👂 用心听</button>
         <button class="ingredient" data-good="false">😠 马上发脾气</button>
@@ -753,61 +740,110 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
         <button class="ingredient" data-good="false">😂 嘲笑别人</button>
         <button class="ingredient" data-good="true">🌿 尊重不同</button>
       </div>
+
       <div class="feedback" id="fb-potion-game"></div>
       <button class="complete-btn" id="complete3">✅ Mission 3 完成</button>
-</div>
+    </div>
   </section>
 
   <!-- Mission 4 -->
   <section class="mission locked" id="m4" data-mission="4">
     <div class="mission-head">
       <div class="mission-no">🌱</div>
-      <div><h3>Mission 4 · CCE → 我的生活</h3><p>把课堂价值学习连接到真实同学相处经验。</p></div>
+      <div>
+        <h3>Mission 4 · CCE → 我的生活</h3>
+        <p>把课堂价值学习连接到真实同学相处经验。</p>
+      </div>
       <span class="lock-msg">🔒 完成上一关解锁</span>
     </div>
+
     <div class="mission-body">
-      <div class="game-banner"><div class="game-icon">🧙‍♀️</div><div><strong>女巫毒药极速挑战</strong><span>20 秒内收集 5 瓶“礼物解药”。看到好做法就收下；看到危险毒药就马上跳过！</span></div></div>
-      <div class="witch-rush" id="witchRush">
-        <div class="rush-hud"><div class="rush-stat">⏱️ 时间<b id="rushTime">20</b></div><div class="rush-stat">🎁 解药<b id="rushGood">0/5</b></div><div class="rush-stat">☠️ 中毒<b id="rushBad">0</b></div><div class="rush-stat rush-skip-stat">🛡️ 躲过<b id="rushSkipped">0</b></div></div>
-        <div class="witch-character">🧙‍♀️</div><div class="rush-cauldron" id="rushCauldron">🫕</div>
-        <div class="potion-reveal"><button class="potion-choice" id="rushPotion" type="button" disabled><span class="potion-icon">❓</span><span id="rushPotionText">按“开始挑战”，女巫就会随机拿出一瓶药水。</span><span class="mini" id="rushPotionHint">先听一听／读一读，再决定“收下”还是“跳过”。</span></button></div>
-        <div class="rush-decision">
-          <button class="rush-action take" id="rushTake" type="button" disabled data-say="收下这瓶药水">🎁 收下 / 使用</button>
-          <button class="rush-action skip" id="rushSkip" type="button" disabled data-say="跳过这瓶药水">⏭️ 跳过</button>
+      <div class="game-banner">
+        <div class="game-icon">🧙‍♀️</div>
+        <div>
+          <strong>女巫毒药极速挑战</strong>
+          <span>20 秒内收集 5 瓶“礼物解药”。好做法收下，坏做法跳过。</span>
         </div>
-        <div class="rush-feedback" id="rushFeedback">🧪 规则：好做法 → 🎁 收下；伤害同学关系的做法 → ⏭️ 跳过。</div><div class="reward-shelf" id="rushRewards"></div><button class="rush-start" id="rushStart" type="button">⚡ 开始 20 秒挑战</button>
-      </div><div class="feedback" id="fb-rush"></div><button class="complete-btn" id="complete4">✅ Mission 4 完成</button>
-</div>
+      </div>
+
+      <div class="witch-rush" id="witchRush">
+        <div class="rush-hud">
+          <div class="rush-stat">⏱️ 时间<b id="rushTime">20</b></div>
+          <div class="rush-stat">🎁 解药<b id="rushGood">0/5</b></div>
+          <div class="rush-stat">☠️ 中毒<b id="rushBad">0</b></div>
+          <div class="rush-stat">🛡️ 躲过<b id="rushSkipped">0</b></div>
+        </div>
+
+        <div class="witch-character">🧙‍♀️</div>
+        <div class="rush-cauldron" id="rushCauldron">🫕</div>
+
+        <div class="potion-reveal">
+          <button class="potion-choice" id="rushPotion" type="button" disabled>
+            <span class="potion-icon">❓</span>
+            <span id="rushPotionText">按“开始挑战”，女巫就会随机拿出一瓶药水。</span>
+            <span class="mini" id="rushPotionHint">先听一听／读一读，再决定“收下”还是“跳过”。</span>
+          </button>
+        </div>
+
+        <div class="rush-decision">
+          <button class="rush-action take" id="rushTake" type="button" disabled>🎁 收下 / 使用</button>
+          <button class="rush-action skip" id="rushSkip" type="button" disabled>⏭️ 跳过</button>
+        </div>
+
+        <div class="rush-feedback" id="rushFeedback">🧪 规则：好做法 → 🎁 收下；伤害同学关系的做法 → ⏭️ 跳过。</div>
+        <div class="reward-shelf" id="rushRewards"></div>
+        <button class="rush-start" id="rushStart" type="button">⚡ 开始 20 秒挑战</button>
+      </div>
+
+      <div class="feedback" id="fb-rush"></div>
+      <button class="complete-btn" id="complete4">✅ Mission 4 完成</button>
+    </div>
   </section>
 
   <!-- Mission 5 -->
   <section class="mission locked" id="m5" data-mission="5">
     <div class="mission-head">
       <div class="mission-no">🎬</div>
-      <div><h3>Mission 5 · 魔法录像观察室</h3><p>看“录像”抓重点，为口试准备内容和词语。</p></div>
+      <div>
+        <h3>Mission 5 · 魔法录像观察室</h3>
+        <p>看“录像”抓重点，为口试准备内容和词语。</p>
+      </div>
       <span class="lock-msg">🔒 完成上一关解锁</span>
     </div>
+
     <div class="mission-body">
       <div class="video-stage">
-        <div class="video-bar"><span>🎬 P5 Oral Practice</span><span id="sceneLabel">Scene A · 帮助受伤同学</span></div>
+        <div class="video-bar">
+          <span>🎬 P5 Oral Practice</span>
+          <span id="sceneLabel">Scene A · 帮助受伤同学</span>
+        </div>
+
         <div class="frames" id="framesA">
           <div class="frame active"><div class="bigscene">👦📚</div><h4>第一幕</h4><p>一个男生准备离开。他看到同学的右手受伤了。</p></div>
           <div class="frame"><div class="bigscene">🤕🎒</div><h4>第二幕</h4><p>受伤的同学拿东西不方便。</p></div>
           <div class="frame"><div class="bigscene">🤝😊</div><h4>第三幕</h4><p>男生主动上前，帮同学拿书包。</p></div>
         </div>
+
         <div class="frames" id="framesB" style="display:none">
-          <div class="frame active"><div class="bigscene">👧📝</div><h4>第一幕</h4><p>课室里，一个女生看着只有 20 分的听写，看起来不开心。</p></div>
+          <div class="frame active"><div class="bigscene">👧📝</div><h4>第一幕</h4><p>一个女生看着只有 20 分的听写，看起来不开心。</p></div>
           <div class="frame"><div class="bigscene">👓👧💬</div><h4>第二幕</h4><p>另一个女生走过来安慰她。</p></div>
           <div class="frame"><div class="bigscene">📖🤝😊</div><h4>第三幕</h4><p>她还帮同学温习，女生脸上露出笑容。</p></div>
         </div>
+
         <div class="video-controls">
           <button class="scene-toggle" id="sceneSwitch">切换 Scene B</button>
           <button class="play-btn primary" id="playVideo">▶ 播放录像</button>
         </div>
       </div>
 
-      
-      <div class="game-banner" style="margin-top:16px"><div class="game-icon">🔍</div><div><strong>魔法录像找线索</strong><span>播放两段录像后，找出 3 个真正能支持“关爱同学”的线索。</span></div></div>
+      <div class="game-banner" style="margin-top:16px">
+        <div class="game-icon">🔍</div>
+        <div>
+          <strong>魔法录像找线索</strong>
+          <span>找出 3 个真正能支持“关爱同学”的线索。</span>
+        </div>
+      </div>
+
       <div class="clue-board" id="clueBoard">
         <button class="clue-card" data-good="true">🤕 同学受伤，拿东西不方便</button>
         <button class="clue-card" data-good="true">🤝 男生主动帮忙拿书包</button>
@@ -816,11 +852,11 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
         <button class="clue-card" data-good="false">😂 同学看到困难就嘲笑</button>
         <button class="clue-card" data-good="false">🙉 有人拒绝听同学说话</button>
       </div>
+
       <div class="clue-count">已找到 <span id="clueCount">0</span>/3 个关键线索</div>
       <div class="feedback" id="fb-clue"></div>
 
-
-      <div class="task-title" style="margin-top:18px">🔊 Oral 词语魔法书</div>
+      <div style="margin-top:18px;color:var(--gold2);font-weight:950">🔊 Oral 词语魔法书</div>
       <div class="vocab-grid">
         <div class="vocab"><button class="speak" data-say="主动关心">🔊</button><div><strong>主动关心</strong><small>zhǔ dòng guān xīn</small></div></div>
         <div class="vocab"><button class="speak" data-say="伸出援手">🔊</button><div><strong>伸出援手</strong><small>shēn chū yuán shǒu</small></div></div>
@@ -829,6 +865,7 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
         <div class="vocab"><button class="speak" data-say="不方便">🔊</button><div><strong>不方便</strong><small>bù fāng biàn</small></div></div>
         <div class="vocab"><button class="speak" data-say="脸上露出笑容">🔊</button><div><strong>脸上露出笑容</strong><small>liǎn shàng lù chū xiào róng</small></div></div>
       </div>
+
       <button class="complete-btn" id="complete5">✨ Mission 5 完成</button>
     </div>
   </section>
@@ -837,53 +874,153 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
   <section class="mission locked" id="m6" data-mission="6">
     <div class="mission-head">
       <div class="mission-no">🎤</div>
-      <div><h3>Mission 6 · Oral Boss Challenge</h3><p>把 CL + CCE + 生活经验变成自己的口试回答。</p></div>
+      <div>
+        <h3>Mission 6 · Oral Boss Challenge</h3>
+        <p>把 CL + CCE + 生活经验变成自己的口试回答。</p>
+      </div>
       <span class="lock-msg">🔒 完成上一关解锁</span>
     </div>
+
     <div class="mission-body">
-      <div class="oral-intro">🎧 每一题都可以先听问题，再点击参考词汇听读音。准备好后录下自己的回答，网页会给你一个<strong>练习评分</strong>和改进建议。评分只用于练习，不代表学校正式口试成绩。</div>
-      <div class="oraltabs"><button class="oraltab active" data-tab="q1">Q1 录像内容</button><button class="oraltab" data-tab="q2">Q2 个人经历</button><button class="oraltab" data-tab="q3">Q3 建议</button></div>
-      <div class="oral-panel active" id="q1"><div class="question-card"><div class="question-row"><div class="question-text">Q1：视频中最引起你注意的一件事是什么？为什么？</div><button class="listen-q" data-say="视频中最引起你注意的一件事是什么？为什么？" type="button">🔊</button></div></div>
-      <div class="vocab-box"><h4>📚 Q1 参考词汇 · 点击可以听</h4><div class="oral-vocab-grid"><button class="oral-vocab" data-say="手受伤"><strong>手受伤</strong><small>shǒu shòu shāng</small></button><button class="oral-vocab" data-say="不方便"><strong>不方便</strong><small>bù fāng biàn</small></button><button class="oral-vocab" data-say="主动上前"><strong>主动上前</strong><small>zhǔ dòng shàng qián</small></button><button class="oral-vocab" data-say="帮他拿书包"><strong>帮他拿书包</strong><small>bāng tā ná shū bāo</small></button><button class="oral-vocab" data-say="安慰同学"><strong>安慰同学</strong><small>ān wèi tóng xué</small></button><button class="oral-vocab" data-say="帮她温习"><strong>帮她温习</strong><small>bāng tā wēn xí</small></button><button class="oral-vocab" data-say="关爱同学"><strong>关爱同学</strong><small>guān ài tóng xué</small></button><button class="oral-vocab" data-say="互相帮助"><strong>互相帮助</strong><small>hù xiāng bāng zhù</small></button></div></div>
-      <div class="scaffold"><h4>🪄 回答路线</h4><div class="answer-plan"><p>在视频中，我看到……</p><p>最引起我注意的是……</p><p>我觉得他／她这样做是对的，因为……</p><p>这体现了关爱／互相帮助。</p></div></div><div class="mq"><h4>🧠 录音前自检</h4><label class="check"><input type="checkbox">我说了发生什么事。</label><label class="check"><input type="checkbox">我解释了为什么。</label><label class="check"><input type="checkbox">我说了关爱／互相帮助。</label></div><div class="q-practice" data-qnum="1"><div class="q-practice-title"><strong>🎙️ Q1 录音练习</strong><span>练习评分 / 100</span></div><div class="practice-timer" data-role="timer">30</div><div class="practice-actions"><button class="practice-btn" data-action="prep">⏳ 30 秒准备</button><button class="practice-btn primary" data-action="start">🎙️ 开始录音</button><button class="practice-btn" data-action="stop" disabled>⏹️ 停止</button></div><audio class="q-audio" controls></audio><div class="transcript-box" data-role="transcript"></div><div class="score-card" data-role="score"></div><div class="practice-note">录音只保留在当前浏览器。若浏览器支持中文语音识别，会根据回答内容给练习评分；不支持时会使用录音长度 + 自检给基础练习反馈。</div></div></div>
-      <div class="oral-panel" id="q2"><div class="question-card"><div class="question-row"><div class="question-text">Q2：你有没有帮助过同学，或被同学帮助过？请说一说。</div><button class="listen-q" data-say="你有没有帮助过同学，或被同学帮助过？请说一说。" type="button">🔊</button></div></div>
-      <div class="vocab-box"><h4>📚 Q2 参考词汇 · 点击可以听</h4><div class="oral-vocab-grid"><button class="oral-vocab" data-say="有一次"><strong>有一次</strong><small>yǒu yí cì</small></button><button class="oral-vocab" data-say="放学时"><strong>放学时</strong><small>fàng xué shí</small></button><button class="oral-vocab" data-say="下大雨"><strong>下大雨</strong><small>xià dà yǔ</small></button><button class="oral-vocab" data-say="摔倒了"><strong>摔倒了</strong><small>shuāi dǎo le</small></button><button class="oral-vocab" data-say="扶起来"><strong>扶起来</strong><small>fú qǐ lái</small></button><button class="oral-vocab" data-say="走路不方便"><strong>走路不方便</strong><small>zǒu lù bù fāng biàn</small></button><button class="oral-vocab" data-say="送回家"><strong>送回家</strong><small>sòng huí jiā</small></button><button class="oral-vocab" data-say="互相关爱"><strong>互相关爱</strong><small>hù xiāng guān ài</small></button></div></div>
-      <div class="scaffold"><h4>🪄 回答路线</h4><div class="answer-plan"><p>有一次，我……</p><p>当时，我看到同学……</p><p>所以，我主动……</p><p>通过这件事，我学会了……</p></div></div><div class="mq"><h4>🧠 录音前自检</h4><label class="check"><input type="checkbox">我说了事情经过。</label><label class="check"><input type="checkbox">我说了怎样帮助。</label><label class="check"><input type="checkbox">我说了我学到什么。</label></div><div class="q-practice" data-qnum="2"><div class="q-practice-title"><strong>🎙️ Q2 录音练习</strong><span>练习评分 / 100</span></div><div class="practice-timer" data-role="timer">30</div><div class="practice-actions"><button class="practice-btn" data-action="prep">⏳ 30 秒准备</button><button class="practice-btn primary" data-action="start">🎙️ 开始录音</button><button class="practice-btn" data-action="stop" disabled>⏹️ 停止</button></div><audio class="q-audio" controls></audio><div class="transcript-box" data-role="transcript"></div><div class="score-card" data-role="score"></div><div class="practice-note">录音只保留在当前浏览器。若浏览器支持中文语音识别，会根据回答内容给练习评分；不支持时会使用录音长度 + 自检给基础练习反馈。</div></div></div>
-      <div class="oral-panel" id="q3"><div class="question-card"><div class="question-row"><div class="question-text">Q3：老师、家长或学校可以怎样鼓励孩子关爱同学、友好相处？</div><button class="listen-q" data-say="老师、家长或学校可以怎样鼓励孩子关爱同学、友好相处？" type="button">🔊</button></div></div>
-      <div class="vocab-box"><h4>📚 Q3 参考词汇 · 点击可以听</h4><div class="oral-vocab-grid"><button class="oral-vocab" data-say="举办活动"><strong>举办活动</strong><small>jǔ bàn huó dòng</small></button><button class="oral-vocab" data-say="设计海报"><strong>设计海报</strong><small>shè jì hǎi bào</small></button><button class="oral-vocab" data-say="好公民课"><strong>好公民课</strong><small>hǎo gōng mín kè</small></button><button class="oral-vocab" data-say="教导同学"><strong>教导同学</strong><small>jiào dǎo tóng xué</small></button><button class="oral-vocab" data-say="提醒我们"><strong>提醒我们</strong><small>tí xǐng wǒ men</small></button><button class="oral-vocab" data-say="周会"><strong>周会</strong><small>zhōu huì</small></button><button class="oral-vocab" data-say="表演故事"><strong>表演故事</strong><small>biǎo yǎn gù shì</small></button><button class="oral-vocab" data-say="关爱同学很重要"><strong>关爱同学很重要</strong><small>guān ài tóng xué hěn zhòng yào</small></button></div></div>
-      <div class="scaffold"><h4>🪄 回答路线</h4><div class="answer-plan"><p>我认为学校／老师／家长可以……</p><p>首先……</p><p>其次……</p><p>这样做可以帮助孩子……</p></div></div><div class="mq"><h4>🧠 录音前自检</h4><label class="check"><input type="checkbox">我提出了两个建议。</label><label class="check"><input type="checkbox">我解释了建议的作用。</label><label class="check"><input type="checkbox">我说了关爱同学的重要性。</label></div><div class="q-practice" data-qnum="3"><div class="q-practice-title"><strong>🎙️ Q3 录音练习</strong><span>练习评分 / 100</span></div><div class="practice-timer" data-role="timer">30</div><div class="practice-actions"><button class="practice-btn" data-action="prep">⏳ 30 秒准备</button><button class="practice-btn primary" data-action="start">🎙️ 开始录音</button><button class="practice-btn" data-action="stop" disabled>⏹️ 停止</button></div><audio class="q-audio" controls></audio><div class="transcript-box" data-role="transcript"></div><div class="score-card" data-role="score"></div><div class="practice-note">录音只保留在当前浏览器。若浏览器支持中文语音识别，会根据回答内容给练习评分；不支持时会使用录音长度 + 自检给基础练习反馈。</div></div></div>
-      <div class="oral-finish-status" id="oralFinishStatus">🎤 完成 3 题录音后，就可以完成 Oral Boss Challenge。</div><button class="complete-btn" id="complete6">🏆 完成 Oral Boss Challenge</button>
-</div>
+      <div class="oral-intro">
+        🎧 每一题都可以先听问题，再根据回答路线练习。完成 3 题录音后，就可以完成 Oral Boss Challenge。
+      </div>
+
+      <div class="oraltabs">
+        <button class="oraltab active" data-tab="q1">Q1 录像内容</button>
+        <button class="oraltab" data-tab="q2">Q2 个人经历</button>
+        <button class="oraltab" data-tab="q3">Q3 建议</button>
+      </div>
+
+      <div class="oral-panel active" id="q1">
+        <div class="question-card">
+          <div class="question-row">
+            <div class="question-text">Q1：视频中最引起你注意的一件事是什么？为什么？</div>
+            <button class="listen-q" data-say="视频中最引起你注意的一件事是什么？为什么？">🔊</button>
+          </div>
+        </div>
+        <div class="scaffold">
+          <h4>🪄 回答路线</h4>
+          <p>在视频中，我看到……</p>
+          <p>最引起我注意的是……</p>
+          <p>我觉得他／她这样做是对的，因为……</p>
+          <p>这体现了关爱／互相帮助。</p>
+        </div>
+        <div class="mq">
+          <h4>🧠 录音前自检</h4>
+          <label class="check"><input type="checkbox">我说了发生什么事。</label>
+          <label class="check"><input type="checkbox">我解释了为什么。</label>
+          <label class="check"><input type="checkbox">我说了关爱／互相帮助。</label>
+        </div>
+        <div class="q-practice" data-qnum="1">
+          <div class="practice-actions">
+            <button class="practice-btn primary" data-action="start">🎙️ 开始录音</button>
+            <button class="practice-btn" data-action="stop" disabled>⏹️ 停止</button>
+          </div>
+          <audio class="q-audio" controls></audio>
+          <div class="practice-note">录音只保留在当前浏览器，供你练习和回听。</div>
+        </div>
+      </div>
+
+      <div class="oral-panel" id="q2">
+        <div class="question-card">
+          <div class="question-row">
+            <div class="question-text">Q2：你有没有帮助过同学，或被同学帮助过？请说一说。</div>
+            <button class="listen-q" data-say="你有没有帮助过同学，或被同学帮助过？请说一说。">🔊</button>
+          </div>
+        </div>
+        <div class="scaffold">
+          <h4>🪄 回答路线</h4>
+          <p>有一次，我……</p>
+          <p>当时，我看到同学……</p>
+          <p>所以，我主动……</p>
+          <p>通过这件事，我学会了……</p>
+        </div>
+        <div class="mq">
+          <h4>🧠 录音前自检</h4>
+          <label class="check"><input type="checkbox">我说了事情经过。</label>
+          <label class="check"><input type="checkbox">我说了怎样帮助。</label>
+          <label class="check"><input type="checkbox">我说了我学到什么。</label>
+        </div>
+        <div class="q-practice" data-qnum="2">
+          <div class="practice-actions">
+            <button class="practice-btn primary" data-action="start">🎙️ 开始录音</button>
+            <button class="practice-btn" data-action="stop" disabled>⏹️ 停止</button>
+          </div>
+          <audio class="q-audio" controls></audio>
+          <div class="practice-note">录音只保留在当前浏览器，供你练习和回听。</div>
+        </div>
+      </div>
+
+      <div class="oral-panel" id="q3">
+        <div class="question-card">
+          <div class="question-row">
+            <div class="question-text">Q3：老师、家长或学校可以怎样鼓励孩子关爱同学、友好相处？</div>
+            <button class="listen-q" data-say="老师、家长或学校可以怎样鼓励孩子关爱同学、友好相处？">🔊</button>
+          </div>
+        </div>
+        <div class="scaffold">
+          <h4>🪄 回答路线</h4>
+          <p>我认为学校／老师／家长可以……</p>
+          <p>首先……</p>
+          <p>其次……</p>
+          <p>这样做可以帮助孩子……</p>
+        </div>
+        <div class="mq">
+          <h4>🧠 录音前自检</h4>
+          <label class="check"><input type="checkbox">我提出了两个建议。</label>
+          <label class="check"><input type="checkbox">我解释了建议的作用。</label>
+          <label class="check"><input type="checkbox">我说了关爱同学的重要性。</label>
+        </div>
+        <div class="q-practice" data-qnum="3">
+          <div class="practice-actions">
+            <button class="practice-btn primary" data-action="start">🎙️ 开始录音</button>
+            <button class="practice-btn" data-action="stop" disabled>⏹️ 停止</button>
+          </div>
+          <audio class="q-audio" controls></audio>
+          <div class="practice-note">录音只保留在当前浏览器，供你练习和回听。</div>
+        </div>
+      </div>
+
+      <div class="oral-finish-status" id="oralFinishStatus">🎤 完成 3 题录音后，就可以完成 Oral Boss Challenge。</div>
+      <button class="complete-btn" id="complete6">🏆 完成 Oral Boss Challenge</button>
+    </div>
   </section>
 
+  <!-- Exit Ticket -->
   <section class="exit-ticket locked" id="exitTicket">
     <div class="exit-head">
       <div class="ticket">🎫</div>
-      <div><h3>Final Magic Check · Exit Ticket</h3><p>最后 3 分钟：检查“我懂、我会做、我会说”。</p></div>
+      <div>
+        <h3>Final Magic Check · Exit Ticket</h3>
+        <p>最后检查“我懂、我会做、我会说”。</p>
+      </div>
       <span class="lock-msg" id="exitLock">🔒 完成 Mission 6 后解锁</span>
     </div>
+
     <div class="exit-body">
       <div class="exit-step" data-exit-step="1">
         <h4>❤️ 1. 我懂了吗？</h4>
-        <div class="task-text">同学和我的想法不同，我应该怎样做？</div>
+        <div>同学和我的想法不同，我应该怎样做？</div>
         <div class="exit-choice">
           <button class="exit-btn" data-good="true">👂 先听一听，尊重他的想法</button>
           <button class="exit-btn" data-good="false">😠 一定要他和我想得一样</button>
         </div>
         <div class="exit-feedback"></div>
       </div>
+
       <div class="exit-step" data-exit-step="2">
         <h4>🌱 2. 我会做吗？</h4>
-        <div class="task-text">同学受伤了，拿东西不方便，我会……</div>
+        <div>同学受伤了，拿东西不方便，我会……</div>
         <div class="exit-choice">
           <button class="exit-btn" data-good="true">🤝 主动问他需不需要帮助</button>
           <button class="exit-btn" data-good="false">🙈 假装没有看到</button>
         </div>
         <div class="exit-feedback"></div>
       </div>
+
       <div class="exit-step">
         <h4>🎤 3. 我会说吗？</h4>
-        <div class="task-text">你已经完成 Oral Boss Challenge。请用下面的句子快速检查自己：</div>
         <div class="scaffold">
           <p>我学会了……</p>
           <p>同学之间应该……</p>
@@ -900,7 +1037,7 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
         <div class="report-row"><span>🌱 应用在生活</span><b id="reportApply">—</b></div>
         <div class="report-row"><span>🎤 Oral 表达</span><b id="reportSpeak">—</b></div>
         <div class="report-next" id="reportNext"></div>
-        <div class="screenshot-note">📸 可以截图这个报告交给老师，作为今天的 Exit Ticket。</div>
+        <div class="screenshot-note">📸 可以截图这个报告，作为今天的 Exit Ticket。</div>
       </div>
     </div>
   </section>
@@ -914,75 +1051,111 @@ background:linear-gradient(165deg,rgba(49,24,78,.58),rgba(17,8,29,.88));overflow
       <button class="reset" id="reset">重新挑战 Unit 7</button>
     </div>
   </section>
+
 </div>
 
 <script>
 const KEY='p5-unit7-game-progress-v2';
 let state={done:[],points:0,gems:0};
-try{state=JSON.parse(localStorage.getItem(KEY))||state}catch(e){}
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved && Array.isArray(saved.done)) state=saved;
+}catch(e){}
 
-function save(){localStorage.setItem(KEY,JSON.stringify(state));renderProgress()}
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(state));
+  renderProgress();
+}
+
+function unlock(n){
+  const el=$(`#m${n}`);
+  if(!el)return;
+  el.classList.remove('locked');
+  const msg=el.querySelector('.lock-msg');
+  if(msg)msg.textContent='✨ 已解锁';
+}
+
+function unlockExitTicket(){
+  const box=$('#exitTicket');
+  if(!box)return;
+  box.classList.remove('locked');
+  const lock=$('#exitLock');
+  if(lock)lock.textContent='✨ 已解锁';
+}
+
 function renderProgress(){
-  $('#points').textContent=state.points;
-  $('#gems').textContent=state.gems;
+  $('#points').textContent=state.points||0;
+  $('#gems').textContent=state.gems||0;
   $('#progressText').textContent=`${state.done.length} / 6 Missions`;
   $('#progressFill').style.width=`${Math.min(state.done.length,6)/6*100}%`;
+
   for(let i=2;i<=6;i++){
-    if(state.done.includes(i-1)) unlock(i);
+    if(state.done.includes(i-1))unlock(i);
   }
+
   state.done.forEach(n=>{
     const btn=$(`#complete${n}`);
-    if(btn){btn.textContent='✅ 已完成';btn.classList.add('show');btn.disabled=true}
+    if(btn){
+      btn.textContent='✅ 已完成';
+      btn.classList.add('show');
+      btn.disabled=true;
+    }
   });
-  if(state.done.includes(6)) unlockExitTicket();
-  if(localStorage.getItem(KEY+'-exit')==='done') $('#finalBadge').classList.remove('locked');
+
+  if(state.done.includes(6))unlockExitTicket();
+  if(localStorage.getItem(KEY+'-exit')==='done')$('#finalBadge').classList.remove('locked');
 }
-function unlock(n){
-  const el=$(`#m${n}`);if(!el)return;
-  el.classList.remove('locked');
-  const msg=el.querySelector('.lock-msg');if(msg)msg.textContent='✨ 已解锁';
-}
-function burst(x,y,count=14){
+
+function burst(x,y,count=18){
   for(let i=0;i<count;i++){
-    const s=document.createElement('span');s.className='spark';s.textContent=Math.random()>.45?'✦':'·';
-    s.style.left=x+'px';s.style.top=y+'px';
-    const a=Math.random()*Math.PI*2,d=25+Math.random()*55;
-    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');
-    document.body.appendChild(s);setTimeout(()=>s.remove(),1000);
+    const s=document.createElement('span');
+    s.className='spark';
+    s.textContent=Math.random()>.45?'✦':'·';
+    s.style.left=x+'px';
+    s.style.top=y+'px';
+    const a=Math.random()*Math.PI*2;
+    const d=25+Math.random()*55;
+    s.style.setProperty('--x',Math.cos(a)*d+'px');
+    s.style.setProperty('--y',Math.sin(a)*d+'px');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
   }
 }
+
 function finishMission(n,btn=null){
   if(state.done.includes(n))return false;
+
   state.done.push(n);
-  state.points+=100;
-  state.gems=Math.min(6,state.gems+1);
+  state.points=(Number(state.points)||0)+100;
+  state.gems=Math.min(6,(Number(state.gems)||0)+1);
   save();
+
   ['points','gems'].forEach(id=>{
     const el=document.getElementById(id);
-    if(el){el.classList.remove('score-pop');void el.offsetWidth;el.classList.add('score-pop');}
+    if(el){
+      el.classList.remove('score-pop');
+      void el.offsetWidth;
+      el.classList.add('score-pop');
+    }
   });
 
   if(btn){
-    btn.textContent='✅ Mission 完成';
+    btn.textContent='✅ 已完成';
     btn.disabled=true;
     btn.classList.add('show');
     const r=btn.getBoundingClientRect();
     burst(r.left+r.width/2,r.top+r.height/2,25);
-  }else{
-    const mission=document.querySelector(`#m${n}`);
-    if(mission){
-      const r=mission.getBoundingClientRect();
-      burst(window.innerWidth/2, Math.min(window.innerHeight-100, Math.max(100,r.top+120)), 25);
-    }
   }
 
   if(n<6){
     unlock(n+1);
     setTimeout(()=>{
-      const next=document.querySelector(`#m${n+1}`);
-      if(next) next.scrollIntoView({behavior:'smooth',block:'start'});
-    },900);
+      const next=$(`#m${n+1}`);
+      if(next)next.scrollIntoView({behavior:'smooth',block:'start'});
+    },700);
   }else{
     unlockExitTicket();
     setTimeout(()=>$('#exitTicket').scrollIntoView({behavior:'smooth',block:'start'}),700);
@@ -990,216 +1163,192 @@ function finishMission(n,btn=null){
   return true;
 }
 
-
-/* ===== Voice support for low-readiness learners ===== */
-let voiceAssistOn = true;
-
-function cleanSpeakText(text){
-  return (text || '')
-    .replace(/[🔊👾🔎🥊🚫👂🙉😆📱🤝😠📣👊🎈🎯❌🧙‍♀️💬🌿😂🛟⏩⏳🚪🙈🤕🎒🔍😊🚶🧪✨🏆💥💜❤️💨🫕]/g,' ')
-    .replace(/\s+/g,' ')
-    .trim();
+/* Voice */
+let voiceAssistOn=true;
+function speakChinese(text){
+  if(!voiceAssistOn || !('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance((text||'').replace(/[^\u3400-\u9fff，。？！、；：\s]/g,' ').replace(/\s+/g,' ').trim());
+  u.lang='zh-CN';
+  u.rate=.75;
+  speechSynthesis.speak(u);
 }
+$('#voiceToggle').onclick=()=>{
+  voiceAssistOn=!voiceAssistOn;
+  if(!voiceAssistOn && 'speechSynthesis' in window)speechSynthesis.cancel();
+  $('#voiceToggle').textContent=voiceAssistOn?'🔊 语音辅助：开':'🔇 语音辅助：关';
+  $('#voiceToggle').classList.toggle('off',!voiceAssistOn);
+};
 
-function speakChinese(text, sourceEl=null){
-  if(!voiceAssistOn || !('speechSynthesis' in window)) return;
-  const clean = cleanSpeakText(text);
-  if(!clean) return;
-
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(clean);
-  utter.lang = 'zh-CN';
-  utter.rate = 0.72;
-  utter.pitch = 1.0;
-  utter.volume = 1.0;
-
-  if(sourceEl){
-    const badge = sourceEl.querySelector('.speaker-badge');
-    if(badge){
-      badge.classList.remove('voice-wave');
-      void badge.offsetWidth;
-      badge.classList.add('voice-wave');
-    }
-  }
-  window.speechSynthesis.speak(utter);
-}
-
-function enableChoiceSpeech(){
-  const selectors = [
-    '.spell-card',
-    '.balloon',
-    '.ingredient',
-    '.rescue-tool',
-    '.clue-card',
-    '.poison-card',
-    '.potion-choice',
-    '.rush-action',
-    '.option',
-    '.choice-chip',
-    '.scene-answer',
-    '.oraltab',
-    '.exit-btn'
-  ];
-
-  document.querySelectorAll(selectors.join(',')).forEach(btn=>{
-    if(btn.dataset.voiceReady==='1') return;
-    btn.dataset.voiceReady='1';
-
-    const originalText = btn.innerText || btn.textContent || '';
-    btn.dataset.speakText = originalText.trim();
-    btn.classList.add('speakable-choice');
-
-    const badge = document.createElement('span');
-    badge.className='speaker-badge';
-    badge.textContent='🔊';
-    badge.setAttribute('aria-hidden','true');
-    btn.appendChild(badge);
-
-    btn.addEventListener('click', ()=>{
-      speakChinese(btn.dataset.speakText, btn);
-    }, true);
-  });
-}
-
-const voiceToggle = document.getElementById('voiceToggle');
-if(voiceToggle){
-  voiceToggle.addEventListener('click', ()=>{
-    voiceAssistOn = !voiceAssistOn;
-    if(!voiceAssistOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-    voiceToggle.textContent = voiceAssistOn ? '🔊 语音辅助：开' : '🔇 语音辅助：关';
-    voiceToggle.classList.toggle('off', !voiceAssistOn);
-  });
-}
-
-enableChoiceSpeech();
-const voiceObserver = new MutationObserver(()=>enableChoiceSpeech());
-voiceObserver.observe(document.body,{childList:true,subtree:true});
-
-/* ===== Game logic ===== */
-
-/* Mission 1: Monster battle */
+/* Mission 1 */
 const battleRounds=[
   {
     q:'同学之间发生误会了，你先用哪一种魔法？',
-    opts:[
-      ['🔥 马上生气','bad'],['🔎 先问清楚','good'],['🥊 和同学打架','bad'],['🚫 不再说话','bad']
-    ]
+    opts:[['🔥 马上生气','bad'],['🔎 先问清楚','good'],['🥊 和同学打架','bad'],['🚫 不再说话','bad']]
   },
   {
     q:'同学正在解释原因，你应该怎样做？',
-    opts:[
-      ['👂 用心听','good'],['🙉 不听解释','bad'],['😆 嘲笑他','bad'],['📱 自己玩手机','bad']
-    ]
+    opts:[['👂 用心听','good'],['🙉 不听解释','bad'],['😆 嘲笑他','bad'],['📱 自己玩手机','bad']]
   },
   {
     q:'了解原因以后，怎样让关系恢复？',
-    opts:[
-      ['🤝 好好沟通、互相体谅','good'],['😠 继续生气','bad'],['📣 到处说坏话','bad'],['👊 再吵一次','bad']
-    ]
+    opts:[['🤝 好好沟通、互相体谅','good'],['😠 继续生气','bad'],['📣 到处说坏话','bad'],['👊 再吵一次','bad']]
   }
 ];
+
 let battleIndex=0,heroHP=3,monsterHP=3;
+
 function drawBattle(){
+  if(state.done.includes(1))return;
   const round=battleRounds[battleIndex];
   if(!round)return;
   $('#battleRound').textContent=`Round ${battleIndex+1} / 3 · ${round.q}`;
-  const grid=$('#spellGrid');grid.innerHTML='';
+  const grid=$('#spellGrid');
+  grid.innerHTML='';
   round.opts.forEach(([txt,type])=>{
-    const b=document.createElement('button');b.className='spell-card';b.textContent=txt;
-    b.onclick=()=>battleChoose(type,b);grid.appendChild(b);
+    const b=document.createElement('button');
+    b.className='spell-card';
+    b.textContent=txt;
+    b.onclick=()=>battleChoose(type);
+    grid.appendChild(b);
   });
 }
-function battleChoose(type,btn){
+
+function battleChoose(type){
   $$('#spellGrid .spell-card').forEach(b=>b.disabled=true);
-  const mon=$('#monsterAvatar'),msg=$('#battleMsg');
+  const mon=$('#monsterAvatar');
+  const msg=$('#battleMsg');
+
   if(type==='good'){
-    monsterHP--;$('#monsterHp').style.width=(monsterHP/3*100)+'%';$('#monsterHpText').textContent=`${monsterHP} 💜`;
-    mon.classList.remove('hit');void mon.offsetWidth;mon.classList.add('hit');
-    const d=document.createElement('div');d.className='damage-pop';d.textContent='-1 💥';$('#battleArena').appendChild(d);setTimeout(()=>d.remove(),900);
+    monsterHP--;
+    $('#monsterHp').style.width=(monsterHP/3*100)+'%';
+    $('#monsterHpText').textContent=`${monsterHP} 💜`;
+    mon.classList.remove('hit');
+    void mon.offsetWidth;
+    mon.classList.add('hit');
     msg.textContent='✨ 魔法命中！理解、倾听和沟通正在削弱“误会怪兽”。';
     battleIndex++;
+
     if(monsterHP<=0){
       setTimeout(()=>{
-        mon.textContent='💫';msg.textContent='🏆 你打败了“误会怪兽”！+100 魔法分，获得「沟通宝石」。';
+        mon.textContent='💫';
+        msg.textContent='🏆 你打败了“误会怪兽”！获得「沟通宝石」。';
         finishMission(1,$('#complete1'));
-      },550);return;
+      },500);
+      return;
     }
   }else{
-    heroHP=Math.max(0,heroHP-1);$('#heroHp').style.width=(heroHP/3*100)+'%';$('#heroHpText').textContent=`${heroHP} ❤️`;
-    mon.classList.remove('attack');void mon.offsetWidth;mon.classList.add('attack');
+    heroHP=Math.max(0,heroHP-1);
+    $('#heroHp').style.width=(heroHP/3*100)+'%';
+    $('#heroHpText').textContent=`${heroHP} ❤️`;
+    mon.classList.remove('attack');
+    void mon.offsetWidth;
+    mon.classList.add('attack');
     msg.textContent='👾 怪兽反击！这个做法会让误会更严重。再试一次。';
-    if(heroHP===0){heroHP=3;$('#heroHp').style.width='100%';$('#heroHpText').textContent='3 ❤️';msg.textContent+=' 魔法盾帮你恢复了生命。'}
+
+    if(heroHP===0){
+      heroHP=3;
+      $('#heroHp').style.width='100%';
+      $('#heroHpText').textContent='3 ❤️';
+      msg.textContent+=' 魔法盾帮你恢复了生命。';
+    }
   }
-  setTimeout(drawBattle,700);
+  setTimeout(drawBattle,650);
 }
 drawBattle();
 
-/* Mission 2: Balloon shooting */
-const balloons=[
- ['不同习惯会带来不同经历',true,8,14],
- ['文静同学可能需要更多时间',true,57,12],
- ['所有同学的感受都一样',false,30,30],
- ['要努力了解别人',true,69,37],
- ['和我不同就是不对',false,5,48],
- ['尊重不同想法',true,40,56],
- ['可以强迫别人和自己一样',false,67,68],
- ['关注同学的感受',true,12,76]
-];
-let balloonHit=0,balloonMiss=0;
-function makeBalloons(){
- const field=$('#balloonField'),cross=$('#crosshair');
- balloons.forEach(([txt,good,x,y],i)=>{
-   const b=document.createElement('button');b.className='balloon';
-   b.style.left=x+'%';b.style.top=y+'%';b.style.animationDelay=(-i*.37)+'s';
-   b.innerHTML=`<span class="bubble">${txt}</span><span class="string"></span>`;
-   b.addEventListener('click',e=>{
-     if(b.classList.contains('popped'))return;
-     const fr=field.getBoundingClientRect();cross.style.left=(e.clientX-fr.left)+'px';cross.style.top=(e.clientY-fr.top)+'px';
-     cross.classList.remove('fire');void cross.offsetWidth;cross.classList.add('fire');
-     const fb=$('#fb-balloon');
-     if(good){
-       b.classList.add('popped');balloonHit++;$('#balloonHit').textContent=balloonHit;
-       fb.className='feedback show good';fb.textContent='🎯 射中了价值气球！';
-       if(balloonHit===5){
-         fb.textContent='🏆 5 个价值气球全部射中！+100 魔法分，获得「理解宝石」。';
-         finishMission(2,$('#complete2'));
-       }
-     }else{
-       balloonMiss++;$('#balloonMiss').textContent=balloonMiss;
-       state.points=Math.max(0,state.points-10);save();
-       fb.className='feedback show bad';fb.textContent='💨 这是“错误想法气球”。误射 -10 分，但可以继续挑战。';
-       b.classList.add('wrong');
-     }
-   });
-   field.appendChild(b);
- });
-}
-makeBalloons();
+/* Mission 2: external balloon game + progress sync */
+const mission2Launch=$('#mission2Launch');
+const complete2=$('#complete2');
 
-/* Mission 3: Potion laboratory */
-let ingredientsGood=0;
-$$('#ingredientShelf .ingredient').forEach(btn=>{
- btn.onclick=()=>{
-   const fb=$('#fb-potion-game'),cauld=$('#gameCauldron');
-   if(btn.dataset.good==='true'){
-     btn.classList.add('used');ingredientsGood++;
-     $$('#recipeSlots .recipe-slot')[ingredientsGood-1].classList.add('filled');
-     cauld.classList.remove('bubble');void cauld.offsetWidth;cauld.classList.add('bubble');
-     fb.className='feedback show good';fb.textContent='🫧 正确材料加入药水！';
-     if(ingredientsGood===4){
-       cauld.textContent='🧪✨';
-       fb.textContent='🏆 “友好相处药水”完成！+100 魔法分，获得「尊重宝石」。';
-       finishMission(3,$('#complete3'));
-     }
-   }else{
-     btn.classList.remove('badshake');void btn.offsetWidth;btn.classList.add('badshake');
-     cauld.textContent='🫕💨';setTimeout(()=>cauld.textContent='🫕',650);
-     fb.className='feedback show bad';fb.textContent='💨 错误材料！发脾气和嘲笑会破坏友谊药水。';
-   }
- }
+function readLatestProgress(){
+  try{
+    const latest=JSON.parse(localStorage.getItem(KEY));
+    if(latest && Array.isArray(latest.done)){
+      state=latest;
+    }
+  }catch(e){}
+}
+
+function syncMission2Progress(){
+  readLatestProgress();
+  renderProgress();
+
+  if(state.done.includes(2)){
+    const fb=$('#fb-mission2');
+    if(fb){
+      fb.className='feedback show good';
+      fb.textContent='🏆 Mission 2 已完成！「理解宝石」已记录，Mission 3 已解锁。';
+    }
+
+    if(complete2){
+      complete2.textContent='✅ Mission 2 已完成';
+      complete2.classList.add('show');
+      complete2.disabled=true;
+    }
+
+    unlock(3);
+
+    if(location.hash==='#m3'){
+      setTimeout(()=>{
+        const next=$('#m3');
+        if(next)next.scrollIntoView({behavior:'smooth',block:'start'});
+      },180);
+    }
+  }
+}
+
+if(mission2Launch){
+  mission2Launch.addEventListener('click',()=>{
+    sessionStorage.setItem(KEY+'-m2-launched','1');
+  });
+}
+
+/* When Mission 2 redirects back, or the browser restores this page,
+   read localStorage again before deciding which mission is unlocked. */
+window.addEventListener('pageshow',syncMission2Progress);
+window.addEventListener('focus',syncMission2Progress);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)syncMission2Progress();
 });
 
-/* Mission 4 V6: Witch rush — ACCEPT good / SKIP poison */
+syncMission2Progress();
+
+/* Mission 3 */
+let ingredientsGood=0;
+$$('#ingredientShelf .ingredient').forEach(btn=>{
+  btn.onclick=()=>{
+    if(state.done.includes(3))return;
+    const fb=$('#fb-potion-game');
+    const cauld=$('#gameCauldron');
+
+    if(btn.dataset.good==='true'){
+      if(btn.classList.contains('used'))return;
+      btn.classList.add('used');
+      ingredientsGood++;
+      $$('#recipeSlots .recipe-slot')[ingredientsGood-1]?.classList.add('filled');
+      cauld.classList.remove('bubble');
+      void cauld.offsetWidth;
+      cauld.classList.add('bubble');
+      fb.className='feedback show good';
+      fb.textContent='🫧 正确材料加入药水！';
+
+      if(ingredientsGood===4){
+        cauld.textContent='🧪✨';
+        fb.textContent='🏆 “友好相处药水”完成！获得「尊重宝石」。';
+        finishMission(3,$('#complete3'));
+      }
+    }else{
+      btn.classList.remove('badshake');
+      void btn.offsetWidth;
+      btn.classList.add('badshake');
+      fb.className='feedback show bad';
+      fb.textContent='💨 错误材料！发脾气和嘲笑会破坏友谊药水。';
+    }
+  };
+});
+
+/* Mission 4 */
 const rushPotions=[
   {text:'给文静同学时间，鼓励他慢慢说',hint:'尊重同学感受，让他安心表达。',good:true},
   {text:'催促：“快点说啦！”',hint:'会让比较文静的同学更紧张。',good:false},
@@ -1214,23 +1363,14 @@ const rushPotions=[
   {text:'鼓励比较文静的同学慢慢表达',hint:'给别人安全感，也尊重不同性格。',good:true},
   {text:'同学需要帮助时主动伸出援手',hint:'这是关爱和互相帮助。',good:true}
 ];
-let rushTimer=null,rushTime=20,rushGood=0,rushBad=0,rushSkipped=0,rushStreak=0,rushRunning=false,rushCurrent=null,rushPool=[];
+
+let rushTimer=null,rushTime=20,rushGood=0,rushBad=0,rushSkipped=0,rushRunning=false,rushCurrent=null,rushPool=[];
 
 function setRushDecisionEnabled(on){
   $('#rushTake').disabled=!on;
   $('#rushSkip').disabled=!on;
 }
-function rushResetUI(){
-  rushTime=20;rushGood=0;rushBad=0;rushSkipped=0;rushStreak=0;rushRunning=false;rushPool=[];rushCurrent=null;
-  $('#rushTime').textContent='20';$('#rushGood').textContent='0/5';$('#rushBad').textContent='0';$('#rushSkipped').textContent='0';
-  $('#rushRewards').innerHTML='';$('#rushPotion').disabled=true;setRushDecisionEnabled(false);
-  $('#rushPotionText').textContent='按“开始挑战”，女巫就会随机拿出一瓶药水。';
-  $('#rushPotionHint').textContent='先听一听／读一读，再决定“收下”还是“跳过”。';
-  $('#rushPotion .potion-icon').textContent='❓';
-  $('#rushFeedback').textContent='🧪 规则：好做法 → 🎁 收下；伤害同学关系的做法 → ⏭️ 跳过。';
-  $('#rushStart').textContent='⚡ 开始 20 秒挑战';$('#rushStart').classList.remove('running');
-  $('#fb-rush').className='feedback';$('#fb-rush').textContent='';
-}
+
 function nextRushPotion(){
   if(!rushRunning)return;
   if(!rushPool.length)rushPool=[...rushPotions].sort(()=>Math.random()-.5);
@@ -1238,158 +1378,247 @@ function nextRushPotion(){
   $('#rushPotionText').textContent=rushCurrent.text;
   $('#rushPotionHint').textContent=rushCurrent.hint;
   $('#rushPotion .potion-icon').textContent=Math.random()>.5?'🧪':'⚗️';
-  $('#rushPotion').disabled=false;
-  $('#rushPotion').dataset.speakText=rushCurrent.text;
   setRushDecisionEnabled(true);
-  enableChoiceSpeech();
 }
-function rushBurst(type){
-  const el=document.createElement('div');el.className=type==='good'?'gift-burst':'smoke-burst';
-  el.textContent=type==='good'?(Math.random()>.5?'🎁':'✨'):'💨☠️';
-  $('#witchRush').appendChild(el);setTimeout(()=>el.remove(),900);
-}
-function rushReward(text){
-  const token=document.createElement('span');token.className='reward-token';token.textContent=text;$('#rushRewards').appendChild(token);
-}
+
 function finishRush(success){
-  clearInterval(rushTimer);rushRunning=false;$('#rushPotion').disabled=true;setRushDecisionEnabled(false);$('#rushStart').classList.remove('running');
+  clearInterval(rushTimer);
+  rushRunning=false;
+  setRushDecisionEnabled(false);
   if(success){
-    $('#rushStart').textContent='🏆 挑战成功';
-    $('#rushFeedback').textContent='🎉 你成功收集 5 瓶礼物解药，也学会避开危险毒药！';
+    $('#rushFeedback').textContent='🎉 你成功收集 5 瓶礼物解药！';
     $('#fb-rush').className='feedback show good';
-    $('#fb-rush').textContent='🏆 Mission 4 完成！+100 魔法分，获得「关爱宝石」。Mission 5 已解锁！';
+    $('#fb-rush').textContent='🏆 Mission 4 完成！获得「关爱宝石」。';
     finishMission(4,$('#complete4'));
   }else{
-    $('#rushStart').textContent='🔄 再挑战一次';
     $('#rushFeedback').textContent='⏰ 时间到了！再试一次：好做法收下，坏做法跳过。';
-    $('#fb-rush').className='feedback show bad';$('#fb-rush').textContent='差一点！重新挑战不会扣除 Unit 总分。';
+    $('#rushStart').disabled=false;
+    $('#rushStart').textContent='🔄 再挑战一次';
   }
 }
+
 function resolveRushDecision(action){
-  if(!rushRunning||!rushCurrent)return;
+  if(!rushRunning || !rushCurrent)return;
   setRushDecisionEnabled(false);
-  const cauld=$('#rushCauldron'),fb=$('#rushFeedback');
-  const correct=(action==='take'&&rushCurrent.good)||(action==='skip'&&!rushCurrent.good);
 
-  if(action==='take'&&rushCurrent.good){
-    rushGood++;rushStreak++;$('#rushGood').textContent=`${rushGood}/5`;
-    cauld.classList.remove('bad','good');void cauld.offsetWidth;cauld.classList.add('good');rushBurst('good');
-    let reward='🎁 解药 +1';
-    if(rushStreak>=3){reward='🌟 连续判断正确 Bonus +10';state.points+=10;save();}
-    rushReward(reward);
-    fb.textContent=rushStreak>=3?'✨ 判断正确！这是礼物解药，连击 Bonus +10！':'✨ 判断正确！这是礼物解药，应该收下。';
-    if(rushGood>=5){finishRush(true);return;}
-  }else if(action==='skip'&&!rushCurrent.good){
-    rushSkipped++;rushStreak++;$('#rushSkipped').textContent=rushSkipped;
-    $('#rushSkip').classList.remove('safe');void $('#rushSkip').offsetWidth;$('#rushSkip').classList.add('safe');
-    rushReward('🛡️ 成功躲过毒药');
-    fb.textContent='🛡️ 判断正确！这是危险毒药，你成功跳过，没有中毒！';
-    if(rushStreak>=3){state.points+=10;save();rushReward('🌟 判断连击 +10');fb.textContent+=' 连续判断正确 Bonus +10！';}
-  }else if(action==='take'&&!rushCurrent.good){
-    rushBad++;rushStreak=0;$('#rushBad').textContent=rushBad;
-    cauld.classList.remove('good','bad');void cauld.offsetWidth;cauld.classList.add('bad');rushBurst('bad');
-    $('#rushTake').classList.remove('poisoned');void $('#rushTake').offsetWidth;$('#rushTake').classList.add('poisoned');
-    fb.textContent='💨 中毒了！这瓶是危险毒药。下次看到伤害同学感受的做法，要按“跳过”。';
-  }else if(action==='skip'&&rushCurrent.good){
-    rushStreak=0;
-    fb.textContent='😮 这其实是礼物解药，你把好机会跳过了。没关系，下一瓶再判断！';
+  if(action==='take' && rushCurrent.good){
+    rushGood++;
+    $('#rushGood').textContent=`${rushGood}/5`;
+    const t=document.createElement('span');
+    t.className='reward-token';
+    t.textContent='🎁 解药 +1';
+    $('#rushRewards').appendChild(t);
+    $('#rushFeedback').textContent='✨ 判断正确！这是礼物解药。';
+    if(rushGood>=5){
+      finishRush(true);
+      return;
+    }
+  }else if(action==='skip' && !rushCurrent.good){
+    rushSkipped++;
+    $('#rushSkipped').textContent=rushSkipped;
+    $('#rushFeedback').textContent='🛡️ 判断正确！你成功跳过危险毒药。';
+  }else if(action==='take' && !rushCurrent.good){
+    rushBad++;
+    $('#rushBad').textContent=rushBad;
+    $('#rushFeedback').textContent='💨 中毒了！下次看到伤害同学感受的做法，要按“跳过”。';
+  }else{
+    $('#rushFeedback').textContent='😮 这其实是礼物解药。没关系，下一瓶再判断！';
   }
 
-  // Small immediate formative feedback, then move on.
-  $('#fb-rush').className=correct?'feedback show good':'feedback show bad';
-  $('#fb-rush').textContent=correct?'✅ 判断正确！':'💡 判断错了，但可以继续挑战。';
-  setTimeout(nextRushPotion,800);
+  setTimeout(nextRushPotion,650);
 }
+
 $('#rushStart').onclick=()=>{
-  if(rushRunning)return;
-  rushResetUI();rushRunning=true;$('#rushPotion').disabled=false;
-  $('#rushStart').textContent='⚡ 挑战进行中';$('#rushStart').classList.add('running');nextRushPotion();
-  rushTimer=setInterval(()=>{rushTime--;$('#rushTime').textContent=rushTime;if(rushTime<=0)finishRush(false);},1000);
+  if(rushRunning || state.done.includes(4))return;
+  clearInterval(rushTimer);
+  rushTime=20;
+  rushGood=0;
+  rushBad=0;
+  rushSkipped=0;
+  rushPool=[];
+  $('#rushTime').textContent='20';
+  $('#rushGood').textContent='0/5';
+  $('#rushBad').textContent='0';
+  $('#rushSkipped').textContent='0';
+  $('#rushRewards').innerHTML='';
+  rushRunning=true;
+  $('#rushStart').disabled=true;
+  $('#rushStart').textContent='⚡ 挑战进行中';
+  nextRushPotion();
+
+  rushTimer=setInterval(()=>{
+    rushTime--;
+    $('#rushTime').textContent=rushTime;
+    if(rushTime<=0)finishRush(false);
+  },1000);
 };
-// Tapping the potion only reads it; it does NOT select it.
-$('#rushPotion').onclick=()=>{if(rushCurrent)speakChinese(rushCurrent.text,$('#rushPotion'));};
+
+$('#rushPotion').onclick=()=>rushCurrent && speakChinese(rushCurrent.text);
 $('#rushTake').onclick=()=>resolveRushDecision('take');
 $('#rushSkip').onclick=()=>resolveRushDecision('skip');
 
-/* Mission 5: Fake video + clue hunt */
+/* Mission 5 */
 let scene='A',videoTimer=null;
-function activeFrames(){return scene==='A'?$$('#framesA .frame'):$$('#framesB .frame')}
-function resetFrames(){activeFrames().forEach((f,i)=>f.classList.toggle('active',i===0))}
+
+function activeFrames(){
+  return scene==='A'?$$('#framesA .frame'):$$('#framesB .frame');
+}
+function resetFrames(){
+  activeFrames().forEach((f,i)=>f.classList.toggle('active',i===0));
+}
+
 $('#sceneSwitch').onclick=()=>{
-  clearInterval(videoTimer);scene=scene==='A'?'B':'A';
-  $('#framesA').style.display=scene==='A'?'block':'none';$('#framesB').style.display=scene==='B'?'block':'none';
+  clearInterval(videoTimer);
+  scene=scene==='A'?'B':'A';
+  $('#framesA').style.display=scene==='A'?'block':'none';
+  $('#framesB').style.display=scene==='B'?'block':'none';
   $('#sceneLabel').textContent=scene==='A'?'Scene A · 帮助受伤同学':'Scene B · 安慰和帮助同学';
-  $('#sceneSwitch').textContent=scene==='A'?'切换 Scene B':'切换 Scene A';resetFrames()
+  $('#sceneSwitch').textContent=scene==='A'?'切换 Scene B':'切换 Scene A';
+  resetFrames();
 };
+
 $('#playVideo').onclick=()=>{
-  clearInterval(videoTimer);resetFrames();let i=0;const fs=activeFrames();$('#playVideo').textContent='⏸ 播放中...';
-  videoTimer=setInterval(()=>{fs[i].classList.remove('active');i++;if(i>=fs.length){clearInterval(videoTimer);$('#playVideo').textContent='▶ 再播放一次';return}fs[i].classList.add('active')},2200)
+  clearInterval(videoTimer);
+  resetFrames();
+  let i=0;
+  const fs=activeFrames();
+  $('#playVideo').textContent='⏸ 播放中...';
+
+  videoTimer=setInterval(()=>{
+    fs[i].classList.remove('active');
+    i++;
+    if(i>=fs.length){
+      clearInterval(videoTimer);
+      $('#playVideo').textContent='▶ 再播放一次';
+      return;
+    }
+    fs[i].classList.add('active');
+  },2200);
 };
-$$('.speak').forEach(btn=>btn.onclick=()=>{
- if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(btn.dataset.say);u.lang='zh-CN';u.rate=.78;speechSynthesis.speak(u)}
-});
+
+$$('.speak').forEach(btn=>btn.onclick=()=>speakChinese(btn.dataset.say));
+
 let clueFound=0;
 $$('#clueBoard .clue-card').forEach(btn=>{
- btn.onclick=()=>{
-  if(btn.classList.contains('found'))return;
-  const fb=$('#fb-clue');
-  if(btn.dataset.good==='true'){
-    btn.classList.add('found');clueFound++;$('#clueCount').textContent=clueFound;
-    fb.className='feedback show good';fb.textContent='🔍 找到关键线索！';
-    if(clueFound===3){
-      fb.textContent='🏆 3 个关键线索全部找到！+100 魔法分，获得「观察宝石」。';
-      finishMission(5,$('#complete5'));
+  btn.onclick=()=>{
+    if(state.done.includes(5) || btn.classList.contains('found'))return;
+    const fb=$('#fb-clue');
+
+    if(btn.dataset.good==='true'){
+      btn.classList.add('found');
+      clueFound++;
+      $('#clueCount').textContent=clueFound;
+      fb.className='feedback show good';
+      fb.textContent='🔍 找到关键线索！';
+
+      if(clueFound===3){
+        fb.textContent='🏆 3 个关键线索全部找到！获得「观察宝石」。';
+        finishMission(5,$('#complete5'));
+      }
+    }else{
+      fb.className='feedback show bad';
+      fb.textContent='这不是录像中的关爱线索。再观察人物的困难、行动和结果。';
     }
-  }else{
-    btn.classList.remove('decoy');void btn.offsetWidth;btn.classList.add('decoy');
-    fb.className='feedback show bad';fb.textContent='这不是录像中的关爱线索。再观察人物的困难、行动和结果。';
-    setTimeout(()=>btn.classList.remove('decoy'),650);
-  }
- }
+  };
 });
 
-/* Mission 6 V5: Oral question audio + recording + formative scoring */
-$$('.oraltab').forEach(tab=>tab.onclick=()=>{$$('.oraltab').forEach(t=>t.classList.remove('active'));$$('.oral-panel').forEach(p=>p.classList.remove('active'));tab.classList.add('active');$('#'+tab.dataset.tab).classList.add('active');});
-$$('.listen-q,.oral-vocab').forEach(btn=>{btn.addEventListener('click',()=>speakChinese(btn.dataset.say,btn),true);});
-const oralRubrics={1:{groups:[['看到','视频','录像'],['帮助','主动','安慰','温习','书包'],['因为','所以','不方便','受伤','不开心'],['关爱','尊重','互相帮助','同学之间']],tips:['说清楚录像发生什么事','说明人物做了什么','解释为什么引起注意','说出关爱／互相帮助的价值']},2:{groups:[['有一次','放学','学校','课室','下雨'],['同学','朋友','摔倒','受伤','困难'],['帮助','扶','送','主动','借','安慰'],['学会','关爱','互相帮助','同学之间','CCE']],tips:['交代时间或地点','说清楚谁需要帮助','说明你怎样帮助','最后说出你学到的价值']},3:{groups:[['学校','老师','家长'],['可以','举办','设计','教导','提醒','周会','表演'],['首先','其次','还有','例如','另外'],['关爱','帮助','友好相处','重要','学会']],tips:['说清楚谁可以做','提出具体建议','最好有两个或以上建议','说明这些做法为什么有帮助']}};
-let activeMediaRecorder=null,activeStream=null,activeRecognition=null,oralDone=new Set();
-function renderScore(card,total,parts,feedback,mode){card.innerHTML=`<div class="score-main"><div class="score-circle">${total}</div><div class="score-detail">${parts.map(p=>`<div class="score-bar-row"><span>${p.name}</span><div class="mini-score-bar"><div class="mini-score-fill" style="width:${p.value*4}%"></div></div><b>${p.value}</b></div>`).join('')}</div></div><div class="score-feedback"><b>💡 练习反馈：</b>${feedback}<br><small>评分模式：${mode}。这是练习评分，不是正式口试成绩。</small></div>`;card.classList.add('show');}
-function scoreTranscript(qnum,text){const rubric=oralRubrics[qnum],clean=(text||'').replace(/\s+/g,'');const hits=rubric.groups.map(g=>g.some(k=>clean.includes(k)));const content=Math.round(hits.filter(Boolean).length/rubric.groups.length*25);const complete=clean.length>=70?25:clean.length>=45?22:clean.length>=25?18:clean.length>=12?13:8;const connectors=['因为','所以','首先','其次','例如','通过','我认为','这让我想到','如果'];const language=Math.min(25,10+connectors.filter(k=>clean.includes(k)).length*4+(clean.length>35?3:0));const values=['关爱','尊重','帮助','互相帮助','友好相处','感受','理解','沟通'];const value=Math.min(25,8+values.filter(k=>clean.includes(k)).length*5);const total=Math.min(100,content+complete+language+value);const missing=[];hits.forEach((h,i)=>{if(!h)missing.push(rubric.tips[i])});let feedback=total>=85?'🌟 很完整！内容、理由和价值连接都比较清楚。':total>=70?'👍 回答已经有重点，再补充一两个细节会更完整。':total>=55?'💪 已经开始说出重点，可以根据“回答路线”再扩充。':'🌱 先用参考词汇和句式说 3–4 句完整句，再录一次。';if(missing.length)feedback+=' 建议再注意：'+missing.slice(0,2).join('；')+'。';return{total,parts:[{name:'内容',value:content},{name:'完整',value:complete},{name:'表达',value:language},{name:'价值',value:value}],feedback};}
-function fallbackScore(qnum,duration){const durationPts=duration>=40?25:duration>=25?22:duration>=15?18:duration>=8?13:8;const panel=document.querySelector(`#q${qnum}`);const checks=[...panel.querySelectorAll('input[type=checkbox]')],checked=checks.filter(c=>c.checked).length,selfPts=checks.length?Math.round(checked/checks.length*25):15;const total=Math.min(75,durationPts+selfPts+25);return{total,parts:[{name:'录音',value:durationPts},{name:'自检',value:selfPts},{name:'准备',value:25},{name:'内容',value:Math.max(0,total-durationPts-selfPts-25)}],feedback:'浏览器没有提供可用的中文语音转文字，因此这次只根据录音长度和自检给基础练习分。请回听自己的录音，并对照参考词汇和回答路线再练一次。'};}
-$$('.q-practice').forEach(box=>{const qnum=Number(box.dataset.qnum),timerEl=box.querySelector('[data-role=timer]'),prepBtn=box.querySelector('[data-action=prep]'),startBtn=box.querySelector('[data-action=start]'),stopBtn=box.querySelector('[data-action=stop]'),audio=box.querySelector('.q-audio'),transcriptBox=box.querySelector('[data-role=transcript]'),scoreCard=box.querySelector('[data-role=score]');let prepTimer=null,seconds=30,recStart=0,recognizedText='';prepBtn.onclick=()=>{clearInterval(prepTimer);seconds=30;timerEl.textContent='30';prepBtn.disabled=true;prepTimer=setInterval(()=>{seconds--;timerEl.textContent=seconds;if(seconds<=0){clearInterval(prepTimer);prepBtn.disabled=false;prepBtn.textContent='⏳ 再准备 30 秒';}},1000);};startBtn.onclick=async()=>{if(activeMediaRecorder&&activeMediaRecorder.state!=='inactive')return;try{activeStream=await navigator.mediaDevices.getUserMedia({audio:true});let chunks=[];activeMediaRecorder=new MediaRecorder(activeStream);recognizedText='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){try{activeRecognition=new SR();activeRecognition.lang='zh-CN';activeRecognition.continuous=true;activeRecognition.interimResults=true;activeRecognition.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;recognizedText=t;transcriptBox.classList.add('show');transcriptBox.innerHTML='<b>📝 语音识别草稿：</b>'+recognizedText;};activeRecognition.onerror=()=>{};activeRecognition.start();}catch(e){activeRecognition=null;}}activeMediaRecorder.ondataavailable=e=>chunks.push(e.data);recStart=Date.now();activeMediaRecorder.onstop=()=>{const duration=(Date.now()-recStart)/1000,blob=new Blob(chunks,{type:chunks[0]?.type||'audio/webm'});audio.src=URL.createObjectURL(blob);audio.style.display='block';if(activeRecognition){try{activeRecognition.stop()}catch(e){}}if(activeStream)activeStream.getTracks().forEach(t=>t.stop());startBtn.classList.remove('recording');startBtn.textContent='🎙️ 再录一次';startBtn.disabled=false;stopBtn.disabled=true;let result,mode;if(recognizedText&&recognizedText.replace(/\s/g,'').length>=6){result=scoreTranscript(qnum,recognizedText);mode='语音内容分析';transcriptBox.classList.add('show');transcriptBox.innerHTML='<b>📝 语音识别草稿：</b>'+recognizedText+'<br><small>如果识别文字有少量错误，以你的实际录音为准。</small>';}else{result=fallbackScore(qnum,duration);mode='基础练习评分';transcriptBox.classList.add('show');transcriptBox.innerHTML='<b>ℹ️ 本次没有取得可靠的中文语音转文字。</b> 你仍然可以回听录音，并参考网页给出的基础练习反馈。';}renderScore(scoreCard,result.total,result.parts,result.feedback,mode);oralDone.add(qnum);$('#oralFinishStatus').textContent=`🎤 已完成 ${oralDone.size}/3 题录音。${oralDone.size===3?'三题都完成了，可以领取 Oral Boss 宝石！':'继续完成其他题。'}`;if(oralDone.size===3)$('#complete6').classList.add('show');activeMediaRecorder=null;activeRecognition=null;activeStream=null;};activeMediaRecorder.start();startBtn.classList.add('recording');startBtn.textContent='🔴 录音中...';startBtn.disabled=true;stopBtn.disabled=false;}catch(e){alert('无法使用麦克风。请到浏览器设置允许此网站使用麦克风，然后再试一次。');}};stopBtn.onclick=()=>{if(activeMediaRecorder&&activeMediaRecorder.state!=='inactive')activeMediaRecorder.stop();};});
-$('#complete6').onclick=e=>{if(oralDone.size<3){$('#oralFinishStatus').textContent='还需要完成 Q1、Q2、Q3 三题录音才可以过关。';return;}finishMission(6,e.currentTarget);};
+/* Mission 6 tabs + recording */
+$$('.oraltab').forEach(tab=>{
+  tab.onclick=()=>{
+    $$('.oraltab').forEach(t=>t.classList.remove('active'));
+    $$('.oral-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    $('#'+tab.dataset.tab).classList.add('active');
+  };
+});
+$$('.listen-q').forEach(btn=>btn.onclick=()=>speakChinese(btn.dataset.say));
 
+let activeRecorder=null,activeStream=null;
+const oralDone=new Set();
 
-/* Final AfL / Exit Ticket */
+$$('.q-practice').forEach(box=>{
+  const qnum=Number(box.dataset.qnum);
+  const startBtn=box.querySelector('[data-action="start"]');
+  const stopBtn=box.querySelector('[data-action="stop"]');
+  const audio=box.querySelector('.q-audio');
+
+  startBtn.onclick=async()=>{
+    if(activeRecorder && activeRecorder.state!=='inactive')return;
+    try{
+      activeStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const chunks=[];
+      activeRecorder=new MediaRecorder(activeStream);
+
+      activeRecorder.ondataavailable=e=>chunks.push(e.data);
+      activeRecorder.onstop=()=>{
+        const blob=new Blob(chunks,{type:chunks[0]?.type||'audio/webm'});
+        audio.src=URL.createObjectURL(blob);
+        audio.style.display='block';
+        activeStream.getTracks().forEach(t=>t.stop());
+        startBtn.textContent='🎙️ 再录一次';
+        startBtn.classList.remove('recording');
+        startBtn.disabled=false;
+        stopBtn.disabled=true;
+
+        oralDone.add(qnum);
+        $('#oralFinishStatus').textContent=`🎤 已完成 ${oralDone.size}/3 题录音。${oralDone.size===3?'三题都完成了，可以完成 Oral Boss Challenge！':'继续完成其他题。'}`;
+        if(oralDone.size===3)$('#complete6').classList.add('show');
+
+        activeRecorder=null;
+        activeStream=null;
+      };
+
+      activeRecorder.start();
+      startBtn.textContent='🔴 录音中...';
+      startBtn.classList.add('recording');
+      startBtn.disabled=true;
+      stopBtn.disabled=false;
+
+    }catch(e){
+      alert('无法使用麦克风。请到浏览器设置允许此网站使用麦克风，然后再试一次。');
+    }
+  };
+
+  stopBtn.onclick=()=>{
+    if(activeRecorder && activeRecorder.state!=='inactive')activeRecorder.stop();
+  };
+});
+
+$('#complete6').onclick=e=>{
+  if(oralDone.size<3){
+    $('#oralFinishStatus').textContent='还需要完成 Q1、Q2、Q3 三题录音才可以过关。';
+    return;
+  }
+  finishMission(6,e.currentTarget);
+};
+
+/* Exit */
 let exitResults={1:null,2:null};
-function unlockExitTicket(){
-  const box=$('#exitTicket');
-  if(!box)return;
-  box.classList.remove('locked');
-  const lock=$('#exitLock'); if(lock) lock.textContent='✨ 已解锁';
-}
+
 $$('.exit-step[data-exit-step]').forEach(step=>{
   const n=Number(step.dataset.exitStep);
   const fb=step.querySelector('.exit-feedback');
+
   step.querySelectorAll('.exit-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
+    btn.onclick=()=>{
       step.querySelectorAll('.exit-btn').forEach(b=>b.classList.remove('good','bad'));
       const good=btn.dataset.good==='true';
       exitResults[n]=good;
       btn.classList.add(good?'good':'bad');
       fb.textContent=good
         ? '✨ 对了！这个做法体现了尊重、关爱和体谅。'
-        : '再想一想：这个做法有没有考虑同学的感受和需要？你可以重新选择。';
-      fb.style.color=good?'#cfe9d8':'#f0c2ca';
-      speakChinese(btn.innerText||btn.textContent,btn);
-    });
+        : '再想一想：这个做法有没有考虑同学的感受和需要？';
+      speakChinese(btn.textContent);
+    };
   });
 });
-$('#submitExit').addEventListener('click',()=>{
+
+$('#submitExit').onclick=()=>{
   if(exitResults[1]!==true || exitResults[2]!==true){
     alert('请先完成前面两个 Exit Ticket 情境，并找出合适的做法。');
     return;
   }
+
   const speakOk=$('#exitSpeakCheck').checked;
   $('#reportUnderstand').textContent='✅ 已掌握';
   $('#reportApply').textContent='✅ 已掌握';
@@ -1397,24 +1626,58 @@ $('#submitExit').addEventListener('click',()=>{
   $('#reportNext').textContent=speakOk
     ? '下一步：继续在真实生活中用“先听、理解、沟通、帮助”的方法和同学相处。'
     : '下一步：再用“我学会了……同学之间应该……因为……”练习说 2–3 句。';
+
   $('#exitReport').classList.add('show');
   localStorage.setItem(KEY+'-exit','done');
   $('#finalBadge').classList.remove('locked');
   setTimeout(()=>$('#exitReport').scrollIntoView({behavior:'smooth',block:'center'}),250);
-});
-
-/* Music */
-let ctx=null,master=null,musicTimer=null,musicOn=false;
-const notes=[261.63,311.13,392,466.16,523.25];
-function bell(f,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+2.6)}
-function phrase(){if(!musicOn)return;const t=ctx.currentTime+.05;[0,2,4,3].forEach((n,i)=>bell(notes[n],t+i*1.05));musicTimer=setTimeout(phrase,5700)}
-$('#music').onclick=()=>{
-  if(musicOn){musicOn=false;clearTimeout(musicTimer);$('#music').textContent='♫ 音乐';if(master)master.gain.setTargetAtTime(.0001,ctx.currentTime,.1)}
-  else{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.20;master.connect(ctx.destination);musicOn=true;$('#music').textContent='♫ 关闭';phrase()}
 };
 
-$('#reset').onclick=()=>{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-exit');location.reload()};
-renderProgress();
+/* Music */
+let ctx=null,musicTimer=null,musicOn=false;
+const notes=[261.63,311.13,392,466.16,523.25];
+
+function bell(f,t){
+  const o=ctx.createOscillator();
+  const g=ctx.createGain();
+  o.type='sine';
+  o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.02,t+.04);
+  g.gain.exponentialRampToValueAtTime(.0001,t+1.8);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(t);
+  o.stop(t+1.9);
+}
+function phrase(){
+  if(!musicOn)return;
+  const t=ctx.currentTime+.05;
+  [0,2,4,3].forEach((n,i)=>bell(notes[n],t+i*.8));
+  musicTimer=setTimeout(phrase,4300);
+}
+$('#music').onclick=()=>{
+  if(musicOn){
+    musicOn=false;
+    clearTimeout(musicTimer);
+    $('#music').textContent='♫ 音乐';
+  }else{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    musicOn=true;
+    $('#music').textContent='♫ 关闭';
+    phrase();
+  }
+};
+
+/* Reset */
+$('#reset').onclick=()=>{
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(KEY+'-exit');
+  sessionStorage.removeItem(KEY+'-m2-launched');
+  location.reload();
+};
+
+syncMission2Progress();
 </script>
 </body>
 </html>
