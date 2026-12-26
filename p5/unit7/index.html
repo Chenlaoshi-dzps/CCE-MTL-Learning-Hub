@@ -573,6 +573,50 @@ h1{
 @media(prefers-reduced-motion:reduce){
   body:before,.hero-seal,h1,.badge-big{animation:none}
 }
+
+/* Unit 7 journey */
+.wrap{max-width:1080px}
+.topbar{background:#180e2bf5;border-bottom:1px solid #ffffff20;gap:6px}
+.hero{position:relative;isolation:isolate;text-align:left;padding:clamp(20px,4vw,46px);border:1px solid #cbb4ff44;border-radius:28px;margin:18px 0;background:linear-gradient(115deg,#251748 15%,#423072 70%,#23526a);overflow:hidden}
+.hero-seal{display:none}
+.atlas{position:absolute;right:1%;top:3%;width:34%;z-index:-1}
+.hero h1{font-size:clamp(30px,5vw,54px);letter-spacing:.035em;margin:12px 0;color:#fff4d6}
+.hero h2{font-size:clamp(17px,2.5vw,23px);color:#9fefe2}
+.hero p{margin:0;max-width:63%;color:#f1ecff}
+.hero .bridge,.hero .voice-hint{display:block;margin:12px 0 0;max-width:66%;background:none;border:none;padding:0;text-align:left;line-height:1.7}
+.progress-shell{margin:22px 0 0;max-width:none}
+#resume7,.practice button,#mapBack{background:#ffdb88;color:#281b40;border:none;font-family:inherit;font-weight:800;padding:13px 20px;border-radius:14px;cursor:pointer}
+#resume7{margin-top:18px;font-size:17px}
+#route7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0}
+#route7 button{background:#30204c;color:#eee7ff;border:1px solid #ffffff27;padding:12px 2px;border-radius:14px;cursor:pointer;font-weight:700;font-size:15px}
+#route7 b{display:block;font-size:13px;margin-bottom:5px}
+#route7 button:disabled{color:#c6bada;background:#211533;cursor:default}
+#route7 [aria-current]{border-color:#ffdb88;color:#ffdb88;background:#483156}
+#route7 .earned{color:#9cf2db;border-color:#69d5c388}
+#mapBack{position:fixed;bottom:14px;right:14px;z-index:19;box-shadow:0 6px 24px #10072866}
+.mission,.exit-ticket,#route7,.hero{scroll-margin-top:85px}
+.mission:not(.locked){border-color:#ac91e89c;box-shadow:0 12px 30px #11062155}
+.practice{background:#1d1538;border:1px solid #9c89cf77;border-radius:18px;padding:18px;margin:16px 0;line-height:1.8}
+.practice summary{cursor:pointer;color:#a6f3df;font-weight:800}
+.practice button{margin:6px 6px 0 0;font-size:15px}
+.practice label{display:block;padding:5px}
+:focus-visible{outline:3px solid #76ffdf;outline-offset:3px}
+@media(max-width:760px){
+.atlas{width:115px;top:-6px;right:-12px}
+.hero .kicker{margin-bottom:24px}
+.hero h1{font-size:29px}
+.hero p,.hero .bridge,.hero .voice-hint{max-width:none}
+#route7{grid-template-columns:repeat(4,1fr)}
+#route7 button:last-child{grid-column:span 2}
+.topbar{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center}
+.topbar .scoreboard{max-width:none;justify-content:flex-end}
+.topbar .score{padding:7px;font-size:12px}
+.topbar .voice-toggle{width:auto}
+.topbar .back,.topbar .music,.topbar .voice-toggle{font-size:14px;padding:10px;text-align:center}
+.mission,.exit-ticket,#route7,.hero{scroll-margin-top:10px}
+#mapBack{padding:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 
@@ -589,7 +633,14 @@ h1{
     <button class="music" id="music" type="button">♫ 音乐</button>
   </div>
 
-  <header class="hero">
+  <header class="hero" id="start7"><svg class="atlas" viewBox="0 0 360 350" aria-hidden="true">
+<defs><linearGradient id="jade" x2="1" y2="1"><stop stop-color="#bbffeb"/><stop offset="1" stop-color="#44b6cd"/></linearGradient></defs>
+<g fill="none" stroke="#ffdc92"><circle cx="180" cy="166" r="137" opacity=".35"/><circle cx="180" cy="166" r="124" stroke-dasharray="2 9"/><ellipse cx="180" cy="166" rx="161" ry="55" transform="rotate(-24 180 166)" opacity=".6"/></g>
+<path fill="#ffdb86" d="M180 49Q187 111 225 134Q188 142 180 184Q170 142 135 134Q173 109 180 49M75 96l6 16 15 6-15 5-6 17-6-17-16-5 16-6M272 57l5 13 14 5-14 5-5 14-5-14-14-5 14-5"/>
+<path fill="#211344" stroke="#ffd98b" stroke-width="4" d="M59 168Q124 166 180 213Q236 166 301 168L289 254Q230 249 180 277Q130 249 71 254Z"/>
+<path fill="url(#jade)" d="M180 211Q139 168 83 151L90 234Q140 238 180 265Q220 238 270 234L277 151Q220 168 180 211"/>
+<path fill="#fef4d6" d="M180 211Q150 167 101 142L110 217Q149 229 180 264Q211 229 250 217L259 142Q210 167 180 211"/>
+<path stroke="#c28e50" stroke-width="2" d="M180 211V265"/><circle cx="305" cy="208" r="6" fill="#ffdd96"/></svg>
     <div class="hero-seal">🧭</div>
     <span class="kicker">P5 · THEME 3 · UNIT 7</span>
     <h1>我们的生活经历</h1>
@@ -601,7 +652,10 @@ h1{
       <div class="progress-top"><span>魔法学习进度</span><span id="progressText">0 / 6 Missions</span></div>
       <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
     </div>
+  <button id="resume7">开始学习</button>
   </header>
+  <nav id="route7" aria-label="学习地图"></nav>
+  <button id="mapBack" hidden>↑ 学习地图</button>
 
   <section class="intro-card">
     <h3>🎯 Unit 7 学习目标</h3>
@@ -886,7 +940,18 @@ h1{
         🎧 每一题都可以先听问题，再根据回答路线练习。完成 3 题录音后，就可以完成 Oral Boss Challenge。
       </div>
 
-      <div class="oraltabs">
+      <details class="practice">
+<summary>口试热身 · 选一个句式，先说一说</summary>
+<p>想一想人物的感受，再说出你的理由。</p>
+<button data-frame="我看到……我觉得他可能感到……因为……">说感受</button>
+<button data-frame="有一次，我……当时我觉得……后来……">谈经历</button>
+<button data-frame="如果我是他的同学，我会先……再……因为……">提建议</button>
+<p id="frame7" aria-live="polite"></p>
+<label><input type="checkbox"> 我能用完整的句子说出自己的想法。</label>
+<label><input type="checkbox"> 我能举例说明，或说出理由。</label>
+</details>
+<p>录音只供本页回放。刷新或离开本页后，录音就会消失。</p>
+<div class="oraltabs">
         <button class="oraltab active" data-tab="q1">Q1 录像内容</button>
         <button class="oraltab" data-tab="q2">Q2 个人经历</button>
         <button class="oraltab" data-tab="q3">Q3 建议</button>
@@ -1086,7 +1151,35 @@ function unlockExitTicket(){
   if(lock)lock.textContent='✨ 已解锁';
 }
 
+function jump7(id){
+  const target=document.getElementById(id);
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
+function drawRoute7(){
+  const names=['课文侦探','不同经历','尊重关爱','我的生活','录像观察','口试挑战','学习检查'];
+  const finished=localStorage.getItem(KEY+'-exit')==='done';
+  const next=[1,2,3,4,5,6].find(n=>!state.done.includes(n))||7;
+  const resume=$('#resume7');
+  resume.textContent=finished?'查看成就 →':next===7?'完成学习检查 →':(next===1?'开始':'继续')+'任务 '+next+' · '+names[next-1]+' →';
+  resume.onclick=()=>jump7(finished?'finalBadge':next===7?'exitTicket':'m'+next);
+  $('#route7').replaceChildren(...names.map((name,i)=>{
+    const n=i+1, btn=document.createElement('button');
+    const done=n===7?finished:state.done.includes(n);
+    btn.disabled=n>next;
+    if(done)btn.className='earned';
+    if(n===next&&!finished)btn.setAttribute('aria-current','step');
+    btn.innerHTML='<b>'+(done?'✓ 已完成':btn.disabled?'🔒 '+n:'▶ '+n)+'</b>'+name;
+    btn.onclick=()=>jump7(n===7?'exitTicket':'m'+n);
+    return btn;
+  }));
+}
+$('#mapBack').onclick=()=>jump7('route7');
+new IntersectionObserver(([entry])=>$('#mapBack').hidden=entry.boundingClientRect.top>=0).observe($('#route7'));
+document.querySelectorAll('[data-frame]').forEach(btn=>btn.onclick=()=>$('#frame7').textContent=btn.dataset.frame);
 function renderProgress(){
+  drawRoute7();
   $('#points').textContent=state.points||0;
   $('#gems').textContent=state.gems||0;
   $('#progressText').textContent=`${state.done.length} / 6 Missions`;
@@ -1154,11 +1247,11 @@ function finishMission(n,btn=null){
     unlock(n+1);
     setTimeout(()=>{
       const next=$(`#m${n+1}`);
-      if(next)next.scrollIntoView({behavior:'smooth',block:'start'});
+      if(next)next.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     },700);
   }else{
     unlockExitTicket();
-    setTimeout(()=>$('#exitTicket').scrollIntoView({behavior:'smooth',block:'start'}),700);
+    setTimeout(()=>$('#exitTicket').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}),700);
   }
   return true;
 }
@@ -1290,9 +1383,10 @@ function syncMission2Progress(){
     unlock(3);
 
     if(location.hash==='#m3'){
+      history.replaceState(null,'',location.pathname+location.search);
       setTimeout(()=>{
         const next=$('#m3');
-        if(next)next.scrollIntoView({behavior:'smooth',block:'start'});
+        if(next)next.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
       },180);
     }
   }
@@ -1550,7 +1644,12 @@ $$('.q-practice').forEach(box=>{
       activeRecorder=new MediaRecorder(activeStream);
 
       activeRecorder.ondataavailable=e=>chunks.push(e.data);
+      activeRecorder.start();
+      const started=Date.now();
+      const clock=setInterval(()=>startBtn.textContent='🔴 录音中 · '+Math.floor((Date.now()-started)/1000)+' 秒',1000);
       activeRecorder.onstop=()=>{
+        clearInterval(clock);
+        if(audio.src)URL.revokeObjectURL(audio.src);
         const blob=new Blob(chunks,{type:chunks[0]?.type||'audio/webm'});
         audio.src=URL.createObjectURL(blob);
         audio.style.display='block';
@@ -1568,13 +1667,13 @@ $$('.q-practice').forEach(box=>{
         activeStream=null;
       };
 
-      activeRecorder.start();
       startBtn.textContent='🔴 录音中...';
       startBtn.classList.add('recording');
       startBtn.disabled=true;
       stopBtn.disabled=false;
 
     }catch(e){
+      activeStream?.getTracks().forEach(track=>track.stop());
       alert('无法使用麦克风。请到浏览器设置允许此网站使用麦克风，然后再试一次。');
     }
   };
@@ -1629,8 +1728,9 @@ $('#submitExit').onclick=()=>{
 
   $('#exitReport').classList.add('show');
   localStorage.setItem(KEY+'-exit','done');
+  drawRoute7();
   $('#finalBadge').classList.remove('locked');
-  setTimeout(()=>$('#exitReport').scrollIntoView({behavior:'smooth',block:'center'}),250);
+  setTimeout(()=>$('#exitReport').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'}),250);
 };
 
 /* Music */
@@ -1671,6 +1771,7 @@ $('#music').onclick=()=>{
 
 /* Reset */
 $('#reset').onclick=()=>{
+  if(!confirm('重新挑战会清除本单元的进度和宝石。确定要重新开始吗？'))return;
   localStorage.removeItem(KEY);
   localStorage.removeItem(KEY+'-exit');
   sessionStorage.removeItem(KEY+'-m2-launched');
