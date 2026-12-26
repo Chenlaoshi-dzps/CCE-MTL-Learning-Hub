@@ -896,6 +896,9 @@ body{
   }
 
 }
+.still .balloon:not(.popped){animation:none}
+.back{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #ffde89;outline-offset:4px}
 </style>
 </head>
 
@@ -905,9 +908,7 @@ body{
 
   <div class="topbar">
 
-    <div class="back">
-      ← Unit 7
-    </div>
+    <a class="back" href="./index.html#m2">← Unit 7</a>
 
     <button
       class="voice-toggle"
@@ -944,6 +945,7 @@ body{
 
 
     <div class="mission-body">
+      <label style="display:block;padding:12px;cursor:pointer"><input type="checkbox" id="steady"> 让气球静止，慢慢读</label>
 
       <div class="game-banner">
 
@@ -1408,6 +1410,7 @@ function createBalloons(){
                 .add(
                   "show"
                 );
+              complete.click();
 
             }
 
@@ -1565,6 +1568,11 @@ complete.addEventListener(
    START
 ========================= */
 
+const steady=document.getElementById('steady');
+steady.checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+steady.onchange=()=>field.classList.toggle('still',steady.checked);
+steady.onchange();
+feedback.setAttribute('role','status');
 createBalloons();
 
 </script>
